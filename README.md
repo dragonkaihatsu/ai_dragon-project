@@ -25,6 +25,7 @@ Suno で曲を作るときの補助アプリです。ブラウザで `index.html
 - **EDMっぽさを抜く**: Drop・Build-up のタグを Chorus・Break（ドラムフィル）に変え、explosive・riser・supersaw などの今風の言葉を外し、late 80s club record・vintage analog production などの言葉と、big room EDM・drops などの除外を足す。
 - **効果音**: [Reverse Cymbal]、[White Noise Riser]、[Noise Burst]、[Glitch Stutter]、[Laser Zap]、[Crash Cymbal] などのタグと、reverse cymbal swells・white noise risers などのスタイルの言葉。MIDI の効果音トラック（GM 119〜127）も自動でこれらの言葉に変換し、再生ではノイズで鳴らす。
 - **小節数はコピー時に外す**: Suno は小節数を正確には守らないため、Suno に貼るためのコピーではタグの「N bars」を自動で外す（アプリ内の長さ計算には使う）。残す設定もあり。
+- **アイドルアニメらしさ**: STYLE の「アイドルアニメらしさを足す」で、グループの歌い方（ソロのリレー・全員ユニゾン・ハモり）、コール、作り込んだアニソンの音、キラキラのベルを一度に追加し、各セクションのタグにも歌い方を書き込む。構成テンプレ「アイドルアニメ定番」（タイトルコール → ソロ → デュエット → 全員サビ → 落ちサビ → 転調した大サビ）と、歌い方タグ [Solo Vocal]・[All Vocals]・[Unison Vocals]・[Call and Response] 付き。
 - **ネタ・煽り**: [Air Horn]、[Shout] Somebody scream!、[Riser]、[Rewind] などの効果音タグをワンタップで挿入。
 - **構成チェック**: 歌詞からセクションを読み取り、Aメロ・Bメロ・サビの流れを帯で表示。歌詞のないセクション、日本語タグ、長すぎる行などを指摘。
 - **文字数カウント**: v4.5 以降（スタイル 1000 / 歌詞 5000）と v4 以前（200 / 3000）の上限を切り替え可能。

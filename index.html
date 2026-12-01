@@ -460,6 +460,7 @@ a.btn{text-decoration:none;display:inline-block}
     <section class="sheet" aria-labelledby="styleTape">
       <div class="tape" id="styleTape">STYLE<small>スタイル</small></div>
       <div class="sheet-head">
+        <button class="btn ghost" id="btnIdolize" type="button">アイドルアニメらしさを足す</button>
         <button class="btn ghost" id="btnRandom" type="button">おまかせで組む</button>
         <button class="btn ghost" id="btnClearStyle" type="button">選択をクリア</button>
       </div>
@@ -747,7 +748,7 @@ a.btn{text-decoration:none;display:inline-block}
     ]},
     { id: "vocal", ja: "ボーカル", items: [
       ["女性ボーカル","female vocals"],["男性ボーカル","male vocals"],["デュエット","duet"],["合唱","choir"],["ハモリ多め","vocal harmonies"],["透明感","airy vocals"],
-      ["ウィスパー","whispery vocals"],["ファルセット","falsetto"],["力強い","powerful vocals"],["ハスキー","husky voice"],["ラップ","rap"],["オペラ風","operatic vocals"],["低音の女性ボーカル","deep contralto female vocals"],["インスト","instrumental"]
+      ["ウィスパー","whispery vocals"],["ファルセット","falsetto"],["力強い","powerful vocals"],["ハスキー","husky voice"],["ラップ","rap"],["オペラ風","operatic vocals"],["低音の女性ボーカル","deep contralto female vocals"],["アイドルグループ","idol group vocals"],["全員でユニゾン","girl group unison chorus"],["ソロのリレー","alternating solo lines"],["インスト","instrumental"]
     ]},
     { id: "inst", ja: "楽器", items: [
       ["ピアノ","piano"],["エレピ","rhodes piano"],["アコギ","acoustic guitar"],["エレキ","electric guitar"],["シンセ","synth"],["ストリングス","strings"],
@@ -762,7 +763,7 @@ a.btn{text-decoration:none;display:inline-block}
       ["アーメンブレイク","amen break"],["ボーカルチョップ","vocal chops"],["エアホーン","air horns"],["煽りボイス","hype vocal samples"],
       ["ツーバス","double kick drums"],["RPGのボス戦","JRPG boss battle"],
       ["DJスクラッチ","turntable scratches"],["グリッチ","glitch stutter edits"],["音ゲーっぽさ","modern arcade rhythm game music"],["スーパーソウ","supersaw lead"],
-      ["オケヒ","orchestra hits"],["キュンと上がるオケヒ","rising pitch orchestra hits"],["バックで鳴るギター","electric guitar riffs in background"],["アーバン R&B","urban R&B groove"],["ヒップホップのノリ","hip hop swing"],["深く温かい低音","deep warm bass"],["2010年代アニソン","2010s anime opening sound"],["ピアノのオクターブリフ","piano octave riff"],["サビで転調","key change into the chorus"],["跳ねる2ステップのドラム","swung shuffled 2-step drums"],["ボーカルのチョップ","chopped pitched vocal samples"],["オルガンのスタブ","warm organ stabs"],["フィルターハウス","filtered disco house"],["フィルタースイープ","filter sweeps"],["2000年代レースゲーム","2000s racing game soundtrack"],["ヴィンテージ80年代","late 80s club record"],["アナログ機材","vintage analog production"],["ドライなミックス","dry mix"],["レコードの温もり","vinyl warmth"],["かすかなレコードノイズ","subtle vinyl crackle"],["テープの温かさ","warm tape saturation"],["12インチ盤","1980s 12-inch vinyl single"],["高音やわらか","soft rolled-off highs"],["アンセム系リード","anthemic lead"],["リバースシンバル","reverse cymbal swells"],["ノイズのライザー","white noise risers"],["ノイズの一撃","short white noise bursts"],["グリッチノイズ","glitch noise stutters"],["レーザー音","laser zap blips"],["区切りでクラッシュ","crash cymbal on every section change"],["オク下重ね","octave-layered lead"],["ライザー","riser sweeps"],["16分ノイズチョップ","chopped noise 16th stutters"],["おしゃれなコード","jazzy chord progressions"],["augコード","augmented chords"],["急な転調","sudden key change"]
+      ["オケヒ","orchestra hits"],["キュンと上がるオケヒ","rising pitch orchestra hits"],["バックで鳴るギター","electric guitar riffs in background"],["アーバン R&B","urban R&B groove"],["ヒップホップのノリ","hip hop swing"],["深く温かい低音","deep warm bass"],["2010年代アニソン","2010s anime opening sound"],["アイドルアニメ","2010s anime idol song"],["明るく作り込んだアニソン","bright polished anisong production"],["コール","fan call and response"],["キラキラのベル","sparkling glockenspiel"],["ピアノのオクターブリフ","piano octave riff"],["サビで転調","key change into the chorus"],["跳ねる2ステップのドラム","swung shuffled 2-step drums"],["ボーカルのチョップ","chopped pitched vocal samples"],["オルガンのスタブ","warm organ stabs"],["フィルターハウス","filtered disco house"],["フィルタースイープ","filter sweeps"],["2000年代レースゲーム","2000s racing game soundtrack"],["ヴィンテージ80年代","late 80s club record"],["アナログ機材","vintage analog production"],["ドライなミックス","dry mix"],["レコードの温もり","vinyl warmth"],["かすかなレコードノイズ","subtle vinyl crackle"],["テープの温かさ","warm tape saturation"],["12インチ盤","1980s 12-inch vinyl single"],["高音やわらか","soft rolled-off highs"],["アンセム系リード","anthemic lead"],["リバースシンバル","reverse cymbal swells"],["ノイズのライザー","white noise risers"],["ノイズの一撃","short white noise bursts"],["グリッチノイズ","glitch noise stutters"],["レーザー音","laser zap blips"],["区切りでクラッシュ","crash cymbal on every section change"],["オク下重ね","octave-layered lead"],["ライザー","riser sweeps"],["16分ノイズチョップ","chopped noise 16th stutters"],["おしゃれなコード","jazzy chord progressions"],["augコード","augmented chords"],["急な転調","sudden key change"]
     ]}
   ];
   const FOCUS = [
@@ -780,7 +781,7 @@ a.btn{text-decoration:none;display:inline-block}
   const KEYS = ["","C major","G major","D major","A major","E major","F major","B♭ major","E♭ major","A minor","E minor","B minor","F♯ minor","D minor","G minor","C minor"];
   const EXCLUDES = [["ラップ","rap"],["EDM","EDM"],["激しい歪み","heavy distortion"],["オートチューン","autotune"],["シャウト","screaming"],["語り","spoken word"],["男性ボーカル","male vocals"],["女性ボーカル","female vocals"],["Lo-fi","lo-fi"],["チップチューン","chiptune"],["8bit","8-bit"],["レトロゲーム","retro game music"],["今風のEDM","big room EDM"],["ドロップ","drops"],["サイドチェイン","sidechain pumping"],["ライザー","risers"],["スーパーソウ","supersaw"]];
   const SEC_TAGS = [["Intro","イントロ"],["Verse","Aメロ"],["Pre-Chorus","Bメロ"],["Chorus","サビ"],["Post-Chorus","後サビ"],["Bridge","Cメロ"],["Instrumental","間奏"],["Guitar Solo","ソロ"],["Break","ブレイク"],["Build-up","ビルド"],["Drop","ドロップ"],["Hook","フック"],["Outro","アウトロ"],["Fade Out","フェードアウト"],["End","終わり"]];
-  const CUE_TAGS = [["Whisper","ささやき"],["Spoken Word","語り"],["Female Vocal","女声"],["Male Vocal","男声"],["Harmony","ハモリ"],["Choir","合唱"],["Belting","張り上げ"],["Ad-lib","アドリブ"]];
+  const CUE_TAGS = [["Solo Vocal","ソロ"],["All Vocals","全員"],["Unison Vocals","ユニゾン"],["Call and Response","コール"],["Whisper","ささやき"],["Spoken Word","語り"],["Female Vocal","女声"],["Male Vocal","男声"],["Harmony","ハモリ"],["Choir","合唱"],["Belting","張り上げ"],["Ad-lib","アドリブ"]];
   const FX_TAGS = [["Air Horn","パーティーホーン"],["Shout","煽り","Somebody scream!"],["Siren","サイレン"],["Rewind","巻き戻し"],["Riser","ライザー"],["Vocal Chop","ボイスチョップ"],["Crowd Cheer","歓声"],["Silence","無音"],["Scratch","スクラッチ"],["Orchestra Hit","オケヒ"],["Reverse Cymbal","リバースシンバル"],["White Noise Riser","ノイズのライザー"],["Noise Burst","ノイズの一撃"],["Glitch Stutter","グリッチ"],["Laser Zap","レーザー音"],["Crash Cymbal","クラッシュ"],["Shout","煽り（Come on!）","Come on!"]];
   const FEEL_WORDS = [
     ["清涼感",["crisp clean highs","airy pads"]],["透明感",["crystalline textures"]],["静寂",["sparse arrangement","spacious silence"]],["クール",["cool detached mood"]],
@@ -795,6 +796,8 @@ a.btn{text-decoration:none;display:inline-block}
     { name: "サビ始まり", secs: ["Chorus","Verse 1","Pre-Chorus","Chorus","Instrumental","Chorus","End"] },
     { name: "EDM", secs: ["Intro","Verse 1","Build-up","Drop","Break","Verse 2","Build-up","Drop","Outro"] },
     { name: "ヒップホップ", secs: ["Intro","Verse 1","Hook","Verse 2","Hook","Verse 3","Hook","Outro"] },
+    { name: "アイドルアニメ定番", bpm: 172, secs: ["Intro: powerful, all members title call, 4 bars","Verse 1: mid-energy, alternating solo lines, 8 bars","Pre-Chorus: rising tension, duet harmony, 8 bars","Chorus: explosive, all members unison, fan call and response, 8 bars","Instrumental: powerful, 4 bars","Verse 2: mid-energy, alternating solo lines, 8 bars","Pre-Chorus: rising tension, duet harmony, 8 bars","Chorus: explosive, all members unison, fan call and response, 8 bars","Bridge: soft, emotional solo, 8 bars","Chorus: soft, solo, piano only, 4 bars","Chorus: explosive, key change up, all members unison, 8 bars","Outro: powerful, all members, 4 bars"],
+      text: "[Intro: powerful, all members title call, 4 bars]\n\n[Verse 1: mid-energy, alternating solo lines, 8 bars]\n[Solo Vocal]\n\n[Pre-Chorus: rising tension, duet harmony, 8 bars]\n\n[Chorus: explosive, all members unison, fan call and response, 8 bars]\n[All Vocals]\n\n[Instrumental: powerful, 4 bars]\n\n[Verse 2: mid-energy, alternating solo lines, 8 bars]\n[Solo Vocal]\n\n[Pre-Chorus: rising tension, duet harmony, 8 bars]\n\n[Chorus: explosive, all members unison, fan call and response, 8 bars]\n[All Vocals]\n\n[Bridge: soft, emotional solo, 8 bars]\n[Solo Vocal]\n\n[Chorus: soft, solo, piano only, 4 bars]\n[Solo Vocal]\n\n[Chorus: explosive, key change up, all members unison, 8 bars]\n[All Vocals]\n\n[Outro: powerful, all members, 4 bars]\n" },
     { name: "ハンズアップ2分", bpm: 149, secs: ["Intro: mid-energy, 8 bars","Build-up: rising tension, 8 bars","Drop: powerful, 16 bars","Break: soft, piano breakdown, 8 bars","Build-up: snare roll build, 8 bars","Drop: explosive, anthem lead, 16 bars","End"],
       text: "[Intro: mid-energy, 8 bars]\n\n[Build-up: rising tension, 8 bars]\n[Riser]\n\n[Drop: powerful, 16 bars]\n[Air Horn]\n\n[Break: soft, piano breakdown, 8 bars]\n\n[Build-up: snare roll build, 8 bars]\n[Shout]\nSomebody scream!\n\n[Drop: explosive, anthem lead, 16 bars]\n[Air Horn]\n\n[End]\n" },
     { name: "4つ打ち→サビでアーメン", bpm: 185, secs: ["Intro: mid-energy, four-on-the-floor drums, piano, high bell accents, 8 bars","Instrumental: mid-energy, anthemic lead, four-on-the-floor drums, 16 bars","Build-up: rising tension, riser sweep, kick drum rolls, 8 bars","Drop: explosive, switch to amen break, supersaw lead, octave-layered lead, piano arpeggios, 16 bars","Break: soft, rhodes piano, high bell accents, 8 bars","Build-up: rising tension, riser sweep, 8 bars","Drop: explosive, key change up, switch to amen break, supersaw lead, 16 bars","Outro: powerful, chopped noise 16th stutters, sudden ending hit, 4 bars","End"],
@@ -1067,6 +1070,7 @@ a.btn{text-decoration:none;display:inline-block}
 
   const kindOf = name => {
     const n = name.toLowerCase();
+    if (/vocal|voice/.test(n)) return null;
     if (/intro|outro|fade|^end\b|イントロ|アウトロ/.test(n)) return "edge";
     if (/pre-?chorus|build|bメロ/.test(n)) return "pre";
     if (/instrumental|solo|break|drop|interlude|間奏|ソロ/.test(n)) return "inst";
@@ -1829,6 +1833,30 @@ a.btn{text-decoration:none;display:inline-block}
     rewriteSections(edits);
     toast(`${words.join("・")} を各セクションのタグに入れました（「〜 only」のセクションは除く）`, "元に戻す", () => setLyrics(prev, null, true));
   });
+  const IDOL_STYLE = ["idol group vocals", "girl group unison chorus", "alternating solo lines", "2010s anime idol song", "bright polished anisong production", "fan call and response", "sparkling glockenspiel"];
+  $("#btnIdolize").addEventListener("click", () => {
+    const p = cur(), prev = { lyrics: ta.value, custom: p.custom, vocal: [...p.tags.vocal] };
+    const list = splitList(p.custom);
+    IDOL_STYLE.forEach(w => { if (!list.some(x => x.toLowerCase() === w.toLowerCase())) list.push(w); });
+    p.custom = list.join(", ");
+    if (!p.tags.vocal.includes("vocal harmonies")) p.tags.vocal.push("vocal harmonies");
+    const secs = analyze(ta.value).secs;
+    if (secs.length) {
+      const cs = secs.map((s2, i) => s2.kind === "chorus" ? i : -1).filter(i => i >= 0), last = cs[cs.length - 1];
+      const edits = new Map();
+      secs.forEach((s2, i) => edits.set(i, t => {
+        const add = w => { if (!t.rest.includes(w)) t.rest.push(w); };
+        if (s2.kind === "verse") add("alternating solo lines");
+        else if (s2.kind === "pre") add("duet harmony");
+        else if (s2.kind === "chorus") { add("all members unison"); if (i !== last) add("fan call and response"); }
+        else if (s2.kind === "bridge") add("emotional solo");
+        else if (s2.kind === "edge" && i === 0) add("all members title call");
+      }));
+      rewriteSections(edits);
+    }
+    touch(); fillFields(); renderStyle();
+    toast("アイドルアニメらしさ（グループの歌い方・コール・作り込んだ音）を足しました", "元に戻す", () => { p.custom = prev.custom; p.tags.vocal = prev.vocal; setLyrics(prev.lyrics, null, true); touch(); fillFields(); renderStyle(); });
+  });
   const KIND_VAR = { verse: "--sec-verse", pre: "--sec-pre", chorus: "--sec-chorus", bridge: "--sec-bridge", inst: "--sec-inst", edge: "--muted" };
   function renderDyn(secs) {
     const box = $("#console");
@@ -2309,30 +2337,31 @@ a.btn{text-decoration:none;display:inline-block}
       ].join("\n")
     }
   }, {
-    name: "哀愁系クールアイドル（E マイナー・和声的短音階・キメで止まる）",
+    name: "哀愁系クールアイドル（2010年代アイドルアニメ・和声的短音階・落ちサビ）",
     summary: "マイナーの曲で属和音だけをメジャーにする「哀愁マイナー」と、ドッペルドミナントの F♯ で泣かせるサビ。ピアノとストリングスがきらめき、バンドがキメで一瞬止まる。月とガラスと宝石のイメージで、強がりと本音を歌うクール系アイドルソング。",
-    includes: ["STYLE: アイドルポップ・アニソン、哀愁、160 BPM、E マイナー", "LYRICS: オリジナル歌詞「月下のプリズム」", "HARMONY: 哀愁マイナーの基本（Em → Am → Bsus4 → B）", "サビ: Cmaj7 → D → Bm7 → Em → Am7 → D → F♯ → B（F♯ が泣きのポイント）", "最後のサビで半音上（F マイナー）へ転調、キメで終わる"],
+    includes: ["STYLE: アイドルポップ・アニソン、哀愁、160 BPM、E マイナー", "LYRICS: オリジナル歌詞「月下のプリズム」（ソロのリレー → 全員ユニゾンのサビ・コール・落ちサビ → 大サビ）", "HARMONY: 哀愁マイナーの基本（Em → Am → Bsus4 → B）", "サビ: Cmaj7 → D → Bm7 → Em → Am7 → D → F♯ → B（F♯ が泣きのポイント）", "最後のサビで半音上（F マイナー）へ転調、キメで終わる"],
     data: {
       title: "月下のプリズム", jp: true, noFade: true, focus: ["piano"],
-      style: ["idol pop","anime","J-pop","melancholic","emotional","dramatic","cool and stylish","female vocals","vocal harmonies","piano","strings","electric guitar","synth","catchy hook","sudden key change"],
-      custom: "harmonic minor melancholy, dramatic minor key, tearful minor-key chorus, secondary dominant tension, dramatic band stops, glittering piano and strings, driving band, 2010s anime opening sound",
+      style: ["idol pop","anime","J-pop","melancholic","emotional","dramatic","cool and stylish","idol group vocals","girl group unison chorus","alternating solo lines","vocal harmonies","piano","strings","electric guitar","synth","catchy hook","sudden key change","2010s anime idol song","bright polished anisong production","fan call and response","sparkling glockenspiel"],
+      custom: "harmonic minor melancholy, dramatic minor key, tearful minor-key chorus, secondary dominant tension, dramatic band stops, glittering piano and strings, driving band, high clear girl voices, energetic idol choreography feel",
       bpm: 160, key: "E minor", exclude: "cute, bubblegum, rap, lo-fi, EDM drops, jazz", target: 0,
       harmony: { key: 7, prog: 11 },
       brief: { theme: "笑顔を演じ続けるクールなアイドルが、月明かりの下で一度だけ本音をさらけ出す", words: "月, ガラス, プリズム, 宝石, ドレス, 瞳", pov: "watashi", struct: "cur", line: "mid", eng: "some", rhyme: true, kana: true, titles: false, essence: ["aishu", "girl", "bitter", "eng"], lang: "ja" },
       lyrics: [
-        "[Intro: powerful, piano and strings, dramatic band stops, 4 bars]", "[Chord Progression: Em - Cmaj7 - F# - B]", "",
-        "[Verse 1: mid-energy, cool female vocals, 8 bars]", "[Chord Progression: Em - Am - Bsus4 - B]", "ガラスの靴は もういらない", "月明かりだけ ドレスにして", "ほんとの気持ち 言えないまま", "こよいも笑顔を 演じてる", "",
-        "[Pre-Chorus: mid-energy, rising tension, strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Cmaj7 - D - Bsus4 - B]", "ねえ 気づいてよ", "この胸の音", "強がるほどに 遠くなる", "",
+        "[Intro: powerful, all members title call, piano and strings, 4 bars]", "[Chord Progression: Em - Cmaj7 - F# - B]", "(Shine on, prism!)", "",
+        "[Verse 1: mid-energy, alternating solo lines, 8 bars]", "[Chord Progression: Em - Am - Bsus4 - B]", "[Solo Vocal]", "ガラスの靴は もういらない", "月明かりだけ ドレスにして", "ほんとの気持ち 言えないまま", "こよいも笑顔を 演じてる", "",
+        "[Pre-Chorus: rising tension, duet harmony, strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Cmaj7 - D - Bsus4 - B]", "ねえ 気づいてよ", "この胸の音", "強がるほどに 遠くなる", "(ハイ! ハイ! ハイ! ハイ!)", "",
         "[Break: sudden stop, dramatic band stops, 2 bars]", "",
-        "[Chorus: explosive, glittering piano and strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Am7 - D - F# - B]", "きらめいて プリズム", "砕けても 光るなら", "きみの瞳に 映りたい", "たったひとつの 宝石みたいに", "",
-        "[Instrumental: powerful, piano and strings, 4 bars]", "[Chord Progression: Em - Cmaj7 - F# - B]", "",
-        "[Verse 2: mid-energy, cool female vocals, 8 bars]", "[Chord Progression: Em - Am - Bsus4 - B]", "ガラス越しに 街の灯り", "まぶしいほどに 遠いゆめ", "ひとりの夜に 練習した", "ステップだけは 嘘じゃない", "",
-        "[Pre-Chorus: mid-energy, rising tension, strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Cmaj7 - D - Bsus4 - B]", "ねえ 気づいてよ", "この胸の音", "強がるほどに 遠くなる", "",
+        "[Chorus: explosive, all members unison, fan call and response, glittering piano and strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Am7 - D - F# - B]", "[All Vocals]", "きらめいて プリズム (プリズム!)", "砕けても 光るなら", "きみの瞳に 映りたい", "たったひとつの 宝石みたいに", "",
+        "[Instrumental: powerful, piano and strings, sparkling glockenspiel, 4 bars]", "[Chord Progression: Em - Cmaj7 - F# - B]", "",
+        "[Verse 2: mid-energy, alternating solo lines, 8 bars]", "[Chord Progression: Em - Am - Bsus4 - B]", "[Solo Vocal]", "ガラス越しに 街の灯り", "まぶしいほどに 遠いゆめ", "ひとりの夜に 練習した", "ステップだけは 嘘じゃない", "",
+        "[Pre-Chorus: rising tension, duet harmony, strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Cmaj7 - D - Bsus4 - B]", "ねえ 気づいてよ", "この胸の音", "強がるほどに 遠くなる", "(ハイ! ハイ! ハイ! ハイ!)", "",
         "[Break: sudden stop, dramatic band stops, 2 bars]", "",
-        "[Chorus: explosive, glittering piano and strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Am7 - D - F# - B]", "きらめいて プリズム", "砕けても 光るなら", "きみの瞳に 映りたい", "たったひとつの 宝石みたいに", "",
-        "[Bridge: soft, piano and vocals only, 8 bars]", "[Chord Progression: Am - B - Em - Em/D - Cmaj7 - Am7 - Bsus4 - B]", "仮面をはずして", "月にだけ 打ち明けた", "ほんとは ずっと", "きみに 見つけてほしかった", "",
-        "[Chorus: explosive, key change up, half step, 8 bars]", "[Chord Progression: Dbmaj7 - Eb - Cm7 - Fm - Bbm7 - Eb - G - C]", "きらめいて プリズム", "砕けても 光るなら", "きみの瞳に 映りたい", "たったひとつの 宝石みたいに", "",
-        "[Outro: powerful, piano and strings, sudden ending hit, 4 bars]", "[Chord Progression: Fm - Dbmaj7 - C - Fm]", "", "[End]", ""
+        "[Chorus: explosive, all members unison, fan call and response, glittering piano and strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Am7 - D - F# - B]", "[All Vocals]", "きらめいて プリズム (プリズム!)", "砕けても 光るなら", "きみの瞳に 映りたい", "たったひとつの 宝石みたいに", "",
+        "[Bridge: soft, emotional solo, piano, 8 bars]", "[Chord Progression: Am - B - Em - Em/D - Cmaj7 - Am7 - Bsus4 - B]", "[Solo Vocal]", "仮面をはずして", "月にだけ 打ち明けた", "ほんとは ずっと", "きみに 見つけてほしかった", "",
+        "[Chorus: soft, solo, piano only, 4 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em]", "[Solo Vocal]", "きらめいて プリズム", "砕けても 光るなら", "",
+        "[Chorus: explosive, key change up, half step, all members unison, 8 bars]", "[Chord Progression: Dbmaj7 - Eb - Cm7 - Fm - Bbm7 - Eb - G - C]", "[All Vocals]", "きらめいて プリズム (プリズム!)", "砕けても 光るなら", "きみの瞳に 映りたい", "たったひとつの 宝石みたいに", "",
+        "[Outro: powerful, all members, piano and strings, sudden ending hit, 4 bars]", "[Chord Progression: Fm - Dbmaj7 - C - Fm]", "(Shine on, prism!)", "", "[End]", ""
       ].join("\n")
     }
   }];
