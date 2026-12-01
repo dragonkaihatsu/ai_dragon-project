@@ -743,7 +743,7 @@ a.btn{text-decoration:none;display:inline-block}
     ]},
     { id: "mood", ja: "ムード", items: [
       ["明るい","uplifting"],["爽やか","refreshing"],["エネルギッシュ","energetic"],["切ない","bittersweet"],["ノスタルジック","nostalgic"],["憂鬱","melancholic"],
-      ["エモーショナル","emotional"],["夢見心地","dreamy"],["チル","chill"],["ロマンチック","romantic"],["壮大","epic"],["ダーク","dark"],["攻撃的","aggressive"],["かわいい","cute"],["多幸感","euphoric"],["ゴシック","gothic"],["荘厳","majestic"]
+      ["エモーショナル","emotional"],["夢見心地","dreamy"],["チル","chill"],["ロマンチック","romantic"],["壮大","epic"],["ダーク","dark"],["攻撃的","aggressive"],["かわいい","cute"],["多幸感","euphoric"],["クール","cool and stylish"],["ゴシック","gothic"],["荘厳","majestic"]
     ]},
     { id: "vocal", ja: "ボーカル", items: [
       ["女性ボーカル","female vocals"],["男性ボーカル","male vocals"],["デュエット","duet"],["合唱","choir"],["ハモリ多め","vocal harmonies"],["透明感","airy vocals"],
@@ -762,7 +762,7 @@ a.btn{text-decoration:none;display:inline-block}
       ["アーメンブレイク","amen break"],["ボーカルチョップ","vocal chops"],["エアホーン","air horns"],["煽りボイス","hype vocal samples"],
       ["ツーバス","double kick drums"],["RPGのボス戦","JRPG boss battle"],
       ["DJスクラッチ","turntable scratches"],["グリッチ","glitch stutter edits"],["音ゲーっぽさ","modern arcade rhythm game music"],["スーパーソウ","supersaw lead"],
-      ["オケヒ","orchestra hits"],["キュンと上がるオケヒ","rising pitch orchestra hits"],["バックで鳴るギター","electric guitar riffs in background"],["アーバン R&B","urban R&B groove"],["ヒップホップのノリ","hip hop swing"],["深く温かい低音","deep warm bass"],["跳ねる2ステップのドラム","swung shuffled 2-step drums"],["ボーカルのチョップ","chopped pitched vocal samples"],["オルガンのスタブ","warm organ stabs"],["フィルターハウス","filtered disco house"],["フィルタースイープ","filter sweeps"],["2000年代レースゲーム","2000s racing game soundtrack"],["ヴィンテージ80年代","late 80s club record"],["アナログ機材","vintage analog production"],["ドライなミックス","dry mix"],["レコードの温もり","vinyl warmth"],["かすかなレコードノイズ","subtle vinyl crackle"],["テープの温かさ","warm tape saturation"],["12インチ盤","1980s 12-inch vinyl single"],["高音やわらか","soft rolled-off highs"],["アンセム系リード","anthemic lead"],["リバースシンバル","reverse cymbal swells"],["ノイズのライザー","white noise risers"],["ノイズの一撃","short white noise bursts"],["グリッチノイズ","glitch noise stutters"],["レーザー音","laser zap blips"],["区切りでクラッシュ","crash cymbal on every section change"],["オク下重ね","octave-layered lead"],["ライザー","riser sweeps"],["16分ノイズチョップ","chopped noise 16th stutters"],["おしゃれなコード","jazzy chord progressions"],["augコード","augmented chords"],["急な転調","sudden key change"]
+      ["オケヒ","orchestra hits"],["キュンと上がるオケヒ","rising pitch orchestra hits"],["バックで鳴るギター","electric guitar riffs in background"],["アーバン R&B","urban R&B groove"],["ヒップホップのノリ","hip hop swing"],["深く温かい低音","deep warm bass"],["2010年代アニソン","2010s anime opening sound"],["ピアノのオクターブリフ","piano octave riff"],["サビで転調","key change into the chorus"],["跳ねる2ステップのドラム","swung shuffled 2-step drums"],["ボーカルのチョップ","chopped pitched vocal samples"],["オルガンのスタブ","warm organ stabs"],["フィルターハウス","filtered disco house"],["フィルタースイープ","filter sweeps"],["2000年代レースゲーム","2000s racing game soundtrack"],["ヴィンテージ80年代","late 80s club record"],["アナログ機材","vintage analog production"],["ドライなミックス","dry mix"],["レコードの温もり","vinyl warmth"],["かすかなレコードノイズ","subtle vinyl crackle"],["テープの温かさ","warm tape saturation"],["12インチ盤","1980s 12-inch vinyl single"],["高音やわらか","soft rolled-off highs"],["アンセム系リード","anthemic lead"],["リバースシンバル","reverse cymbal swells"],["ノイズのライザー","white noise risers"],["ノイズの一撃","short white noise bursts"],["グリッチノイズ","glitch noise stutters"],["レーザー音","laser zap blips"],["区切りでクラッシュ","crash cymbal on every section change"],["オク下重ね","octave-layered lead"],["ライザー","riser sweeps"],["16分ノイズチョップ","chopped noise 16th stutters"],["おしゃれなコード","jazzy chord progressions"],["augコード","augmented chords"],["急な転調","sudden key change"]
     ]}
   ];
   const FOCUS = [
@@ -2277,6 +2277,32 @@ a.btn{text-decoration:none;display:inline-block}
         "[Break: soft, rhodes piano and sub bass only, 8 bars]", "(Ride, ride, ride the night)", "", "[Break: mid-energy, drum fill, 2 bars]", "",
         "[Chorus: powerful, chopped vocal hooks, warm organ stabs, 16 bars]", "[Chord Progression: Amaj7 - Am7/D - Gmaj7 - Gm7/C - Fmaj7 - Fm7/Bb - Ebmaj7 - E7sus4]", "Ride the night (ride the night)", "Down the coastline, you and I", "Ride the night (ride the night)", "Never wanna say goodbye", "Ride the night (ride the night)", "Till the morning lights the sky", "Ride the night (ride the night)", "You and I, you and I", "",
         "[Outro: very soft, fade out, chopped pitched vocal samples, 8 bars]", "(Ride the night)", "[Fade Out]", "", "[End]", ""
+      ].join("\n")
+    }
+  }, {
+    name: "クール系アイドル × 2010年代アニソン（サビで転調・aug コード）",
+    summary: "ピアノのオクターブリフとストリングスで疾走する、クール系アイドルのアニソン。E マイナーの Bメロ終わりで Daug を挟んで、サビは短3度上の G マイナーへ。最後のサビはさらに半音上がる。",
+    includes: ["STYLE: アニソン・J-POP・J-ROCK、2010年代アニメOP、クール、152 BPM、E マイナー", "LYRICS: オリジナル歌詞「蒼穹シグナル」（2人の歌声のユニゾンとハモり）", "HARMONY: aug クリシェ（サビ終わりの B♭ → B♭aug と同じ響き）", "転調: E マイナー → サビで G マイナー（短3度上） → 最後のサビで G♯ マイナー（半音上）", "キメで終わる（フェードアウトはオフ）"],
+    data: {
+      title: "蒼穹シグナル", jp: true, noFade: true, focus: ["piano"],
+      style: ["anime","J-pop","Japanese rock","anime opening","dark","epic","emotional","female vocals","duet","vocal harmonies","piano","strings","electric guitar","synth","catchy hook","augmented chords","sudden key change","cool and stylish","2010s anime opening sound","piano octave riff","key change into the chorus"],
+      custom: "driving 8-beat band sound, 16th-note hi-hats, unison and harmony vocals, minor key, dramatic string runs",
+      bpm: 152, key: "E minor", exclude: "cute, bubblegum, rap, lo-fi, EDM drops, jazz", target: 0,
+      harmony: { key: 10, prog: 4 },
+      brief: { theme: "誰にも見せない夜のレッスンで、孤独を力に変えてステージに立つ、クールなアイドルの決意", words: "シグナル, ネオン, 鼓動, ステージ, 誓い, 蒼", pov: "watashi", struct: "cur", line: "mid", eng: "some", rhyme: true, kana: true, titles: false, essence: ["dream", "bitter", "girl", "eng"], lang: "ja" },
+      lyrics: [
+        "[Intro: powerful, piano octave riff, strings, 4 bars]", "[Chord Progression: Em - C - D - B7]", "",
+        "[Verse 1: mid-energy, cool female vocals, 8 bars]", "[Chord Progression: Em - C - Am - B7]", "ネオンがにじむ 午前零時", "誰も知らない ひみつのレッスン", "鏡の中の わたしにだけ", "負けたくないと つぶやいた", "",
+        "[Pre-Chorus: mid-energy, rising tension, strings, 8 bars]", "[Chord Progression: C - D - Bm - Em - C - D - D - Daug]", "揺れる鼓動を かくしたまま", "光のむこうへ 手をのばす", "",
+        "[Chorus: explosive, key change up, minor third, unison and harmony vocals, 8 bars]", "[Chord Progression: Ebmaj7 - F - Dm7 - Gm - Cm7 - F - Bb - Bbaug]", "蒼いシグナル 夜を裂いて", "孤独のぶんだけ 強くなれる", "ステージの上 誓った言葉", "きみにだけは 届けたいの", "",
+        "[Instrumental: powerful, piano octave riff, electric guitar, 4 bars]", "[Chord Progression: Em - C - D - B7]", "",
+        "[Verse 2: mid-energy, cool female vocals, 8 bars]", "[Chord Progression: Em - C - Am - B7]", "ため息ひとつ 置いてきた", "冷たいライトに 照らされて", "まだ足りないと わかってる", "だからきょうも 立ち上がる", "",
+        "[Pre-Chorus: mid-energy, rising tension, strings, 8 bars]", "[Chord Progression: C - D - Bm - Em - C - D - D - Daug]", "揺れる鼓動を かくしたまま", "光のむこうへ 手をのばす", "",
+        "[Chorus: explosive, key change up, minor third, unison and harmony vocals, 8 bars]", "[Chord Progression: Ebmaj7 - F - Dm7 - Gm - Cm7 - F - Bb - Bbaug]", "蒼いシグナル 夜を裂いて", "孤独のぶんだけ 強くなれる", "ステージの上 誓った言葉", "きみにだけは 届けたいの", "",
+        "[Bridge: soft, piano and vocals only, 8 bars]", "[Chord Progression: Cmaj7 - Bm7 - Am7 - Baug]", "こわくないよと 言えたなら", "きっと世界は 変わってゆく", "",
+        "[Break: sudden stop, 2 bars]", "",
+        "[Chorus: explosive, key change up, half step, unison and harmony vocals, 8 bars]", "[Chord Progression: Emaj7 - F# - D#m7 - G#m - C#m7 - F# - B - Baug]", "蒼いシグナル 夜明けまで", "孤独のぶんだけ 輝ける", "ステージの上 誓った言葉", "きみといっしょに 叶えたいの", "",
+        "[Outro: powerful, piano octave riff, sudden ending hit, 4 bars]", "", "[End]", ""
       ].join("\n")
     }
   }];
