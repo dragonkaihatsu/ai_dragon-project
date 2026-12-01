@@ -787,7 +787,7 @@ a.btn{text-decoration:none;display:inline-block}
     ["浮遊感",["floating ethereal pads"]],["水・雨のよう",["water drop plucks","rain ambience"]],["キラキラ",["glittering bell arpeggios"]],["ピアノが綺麗",["glassy emotional piano"]],
     ["切ない",["wistful melody"]],["天使みたいな声",["angelic vocal chops"]],["疾走感",["driving breakbeats"]],["細かく刻む",["chopped amen breaks","rapid snare rolls"]],
     ["ドラムが暴れる",["glitchy drum edits","stuttering breaks"]],["深い低音",["deep sub bass"]],["轟音・ノイズ",["shoegaze guitar wall"]],["急に止まる",["sudden silence breaks"]],
-    ["一気に開ける",["euphoric drops"]],["アーバン",["urban R&B groove","hip hop swing","jazzy chords"]],["低い女性の声",["deep contralto female vocals"]],["レコードの音質",["vinyl warmth","warm tape saturation","soft rolled-off highs"]],["昔のクラブ",["1980s 12-inch vinyl single","vintage analog production"]],["ヒュイーンと上がる",["rising riser sweep"]],["張りのある高音",["bright punchy supersaw lead"]],["温かいリード",["warm anthemic lead"]],["コードがおしゃれ",["jazzy extended chords"]],["半音で動く",["chromatic chord movement"]],["急に転調する",["sudden key change before the chorus"]],["ベースが歌う",["melodic slap bass"]],["ブラスが華やか",["punchy brass hits"]],["手を上げたくなる",["hands-up anthem lead"]],["多幸感",["euphoric supersaw chords"]],["夜明けっぽい",["dawn-like atmosphere"]]
+    ["一気に開ける",["euphoric drops"]],["哀愁",["harmonic minor melancholy","dramatic minor key"]],["キメで止まる",["dramatic band stops"]],["宝石みたいにきらめく",["glittering piano and strings"]],["アーバン",["urban R&B groove","hip hop swing","jazzy chords"]],["低い女性の声",["deep contralto female vocals"]],["レコードの音質",["vinyl warmth","warm tape saturation","soft rolled-off highs"]],["昔のクラブ",["1980s 12-inch vinyl single","vintage analog production"]],["ヒュイーンと上がる",["rising riser sweep"]],["張りのある高音",["bright punchy supersaw lead"]],["温かいリード",["warm anthemic lead"]],["コードがおしゃれ",["jazzy extended chords"]],["半音で動く",["chromatic chord movement"]],["急に転調する",["sudden key change before the chorus"]],["ベースが歌う",["melodic slap bass"]],["ブラスが華やか",["punchy brass hits"]],["手を上げたくなる",["hands-up anthem lead"]],["多幸感",["euphoric supersaw chords"]],["夜明けっぽい",["dawn-like atmosphere"]]
   ];
   const TEMPLATES = [
     { name: "J-POP 王道", secs: ["Intro","Verse 1","Pre-Chorus","Chorus","Verse 2","Pre-Chorus","Chorus","Bridge","Chorus","Outro"] },
@@ -1261,6 +1261,7 @@ a.btn{text-decoration:none;display:inline-block}
     { id: "girl", ja: "女の子の等身大", rule: "女の子の目線で、照れ・強がり・本音が入り混じる等身大の気持ちを書く" },
     { id: "dense", ja: "語彙たっぷり", rule: "テーマのイメージに合う名詞・漢字熟語・カタカナ語をたくさん詰め込み、1行に2つ以上入れる" },
     { id: "heal", ja: "癒しと肯定", rule: "つらい気持ちを否定せずにまず受け止め、説教せずにやさしく肯定してから、笑顔に変えていく" },
+    { id: "aishu", ja: "哀愁の美学", rule: "強がりと本音、届かない想いを、月・夜・ガラス・宝石・ドレスのような、美しいけれど壊れやすいイメージで描く。サビで一度だけ本音をさらけ出す" },
     { id: "chaos", ja: "カオスな言葉遊び", rule: "難しい漢字熟語と日常の言葉のギャップ、早口の言葉の連打、唐突なツッコミで、意味より勢いで耳に残す" }
   ];
   const TANAKA_ESS = ["dream", "daily", "play", "call", "eng", "bitter"];
@@ -1873,6 +1874,8 @@ a.btn{text-decoration:none;display:inline-block}
     { name: "短3度上へ", deg: "I IIIm7 Vm7 VI7b9", tanaka: true, desc: "マイナーが短3度上のマイナーへ動く、意外性のある流れ。", words: ["unexpected minor third chord shifts"] },
     { name: "哀愁ユーロ進行", deg: "IV II IIIm VIm", desc: "90年代ユーロビートの哀愁サビの定番。G メジャーにすると C → A → Bm → Em で、マイナーのサビが切なく走る。", words: ["melancholic 90s eurobeat chord progression"] },
     { name: "maj7 が全音ずつ下がる（推定）", deg: "IM7 Im7/IV bVIIM7 bVIIm7/bIII bVIM7 bVIm7/bII", desc: "メジャーセブンのあと、同じ根音の m7 を4度上のベースに乗せ、次の小節で全音下のメジャーセブンへ。ベースが完全5度ずつ下がり、キーが次々に移っていく、フュージョンらしい流れ。bayfm 交通情報の曲の解説に出てくるコード（A キーで Amaj7・Am7/D・Gmaj7・Fmaj7・E♭maj7）から推定した形です。", words: ["descending whole-step major seventh chord sequence", "jazz fusion harmony"] },
+    { name: "哀愁マイナーの基本", deg: "VIm IIm IIIsus4 III", desc: "マイナーの曲で、属和音だけをメジャーにする（和声的短音階）定番。sus4 で一度じらしてから解決する。キーを G にすると Em → Am → Bsus4 → B（E マイナー）。哀愁系アイドルソングの土台。", words: ["harmonic minor melancholy", "dramatic minor key"] },
+    { name: "ドッペルドミナントで泣かせる", deg: "VIm IVM7 VII III", desc: "マイナーの曲で、属和音の前にもう一つメジャーの和音（ドミナントのドミナント）を置いて、切なさを強める。キー G で Em → Cmaj7 → F♯ → B。",  words: ["secondary dominant tension", "tearful minor-key chorus"] },
     { name: "サビ前で転調", deg: "IVM7 V7 IIIm7 VI7 | bVIM7 bVII7", desc: "Bメロ終わりで ♭VI→♭VII を鳴らして、一段上のキーのサビへ飛び込む。", words: ["sudden key change before the chorus", "modulating pre-chorus"] }
   ];
   const NOTE_S = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
@@ -2303,6 +2306,33 @@ a.btn{text-decoration:none;display:inline-block}
         "[Break: sudden stop, 2 bars]", "",
         "[Chorus: explosive, key change up, half step, unison and harmony vocals, 8 bars]", "[Chord Progression: Emaj7 - F# - D#m7 - G#m - C#m7 - F# - B - Baug]", "蒼いシグナル 夜明けまで", "孤独のぶんだけ 輝ける", "ステージの上 誓った言葉", "きみといっしょに 叶えたいの", "",
         "[Outro: powerful, piano octave riff, sudden ending hit, 4 bars]", "", "[End]", ""
+      ].join("\n")
+    }
+  }, {
+    name: "哀愁系クールアイドル（E マイナー・和声的短音階・キメで止まる）",
+    summary: "マイナーの曲で属和音だけをメジャーにする「哀愁マイナー」と、ドッペルドミナントの F♯ で泣かせるサビ。ピアノとストリングスがきらめき、バンドがキメで一瞬止まる。月とガラスと宝石のイメージで、強がりと本音を歌うクール系アイドルソング。",
+    includes: ["STYLE: アイドルポップ・アニソン、哀愁、160 BPM、E マイナー", "LYRICS: オリジナル歌詞「月下のプリズム」", "HARMONY: 哀愁マイナーの基本（Em → Am → Bsus4 → B）", "サビ: Cmaj7 → D → Bm7 → Em → Am7 → D → F♯ → B（F♯ が泣きのポイント）", "最後のサビで半音上（F マイナー）へ転調、キメで終わる"],
+    data: {
+      title: "月下のプリズム", jp: true, noFade: true, focus: ["piano"],
+      style: ["idol pop","anime","J-pop","melancholic","emotional","dramatic","cool and stylish","female vocals","vocal harmonies","piano","strings","electric guitar","synth","catchy hook","sudden key change"],
+      custom: "harmonic minor melancholy, dramatic minor key, tearful minor-key chorus, secondary dominant tension, dramatic band stops, glittering piano and strings, driving band, 2010s anime opening sound",
+      bpm: 160, key: "E minor", exclude: "cute, bubblegum, rap, lo-fi, EDM drops, jazz", target: 0,
+      harmony: { key: 7, prog: 11 },
+      brief: { theme: "笑顔を演じ続けるクールなアイドルが、月明かりの下で一度だけ本音をさらけ出す", words: "月, ガラス, プリズム, 宝石, ドレス, 瞳", pov: "watashi", struct: "cur", line: "mid", eng: "some", rhyme: true, kana: true, titles: false, essence: ["aishu", "girl", "bitter", "eng"], lang: "ja" },
+      lyrics: [
+        "[Intro: powerful, piano and strings, dramatic band stops, 4 bars]", "[Chord Progression: Em - Cmaj7 - F# - B]", "",
+        "[Verse 1: mid-energy, cool female vocals, 8 bars]", "[Chord Progression: Em - Am - Bsus4 - B]", "ガラスの靴は もういらない", "月明かりだけ ドレスにして", "ほんとの気持ち 言えないまま", "こよいも笑顔を 演じてる", "",
+        "[Pre-Chorus: mid-energy, rising tension, strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Cmaj7 - D - Bsus4 - B]", "ねえ 気づいてよ", "この胸の音", "強がるほどに 遠くなる", "",
+        "[Break: sudden stop, dramatic band stops, 2 bars]", "",
+        "[Chorus: explosive, glittering piano and strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Am7 - D - F# - B]", "きらめいて プリズム", "砕けても 光るなら", "きみの瞳に 映りたい", "たったひとつの 宝石みたいに", "",
+        "[Instrumental: powerful, piano and strings, 4 bars]", "[Chord Progression: Em - Cmaj7 - F# - B]", "",
+        "[Verse 2: mid-energy, cool female vocals, 8 bars]", "[Chord Progression: Em - Am - Bsus4 - B]", "ガラス越しに 街の灯り", "まぶしいほどに 遠いゆめ", "ひとりの夜に 練習した", "ステップだけは 嘘じゃない", "",
+        "[Pre-Chorus: mid-energy, rising tension, strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Cmaj7 - D - Bsus4 - B]", "ねえ 気づいてよ", "この胸の音", "強がるほどに 遠くなる", "",
+        "[Break: sudden stop, dramatic band stops, 2 bars]", "",
+        "[Chorus: explosive, glittering piano and strings, 8 bars]", "[Chord Progression: Cmaj7 - D - Bm7 - Em - Am7 - D - F# - B]", "きらめいて プリズム", "砕けても 光るなら", "きみの瞳に 映りたい", "たったひとつの 宝石みたいに", "",
+        "[Bridge: soft, piano and vocals only, 8 bars]", "[Chord Progression: Am - B - Em - Em/D - Cmaj7 - Am7 - Bsus4 - B]", "仮面をはずして", "月にだけ 打ち明けた", "ほんとは ずっと", "きみに 見つけてほしかった", "",
+        "[Chorus: explosive, key change up, half step, 8 bars]", "[Chord Progression: Dbmaj7 - Eb - Cm7 - Fm - Bbm7 - Eb - G - C]", "きらめいて プリズム", "砕けても 光るなら", "きみの瞳に 映りたい", "たったひとつの 宝石みたいに", "",
+        "[Outro: powerful, piano and strings, sudden ending hit, 4 bars]", "[Chord Progression: Fm - Dbmaj7 - C - Fm]", "", "[End]", ""
       ].join("\n")
     }
   }];
