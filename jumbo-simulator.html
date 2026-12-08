@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年末ジャンボ シミュレーター</title>
+<meta name="claude:search" content="年末ジャンボ宝くじの当せんシミュレーター。10枚ずつ引いて券をめくる10連モードと、狙った等級が当たるまで自動で買い続ける出るまでモードがある。赤と金の宝くじ券のデザインで、使った金額・当せん金・収支・かかった年数を表示する。宝くじ、ロト、ガチャの確率体験ツール。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a festive year-end lottery counter, loud but tidy
+   IDEA the red-and-gold jumbo ticket and the newspaper table of winning numbers
+   PICTURE ten real tickets flipping over / one big ticket rolling until it hits
+   COLOUR deep crimson ground, ticket red, gold accent, warm white ink (fixed night palette)
+   TYPE Dela Gothic One for numbers and titles + Zen Kaku Gothic New
+   LAYOUT laptop: play area left, winning-number table right; phone: tickets, controls, stats, table */
+:root{color-scheme:dark;--bg:#3a0610;--bg2:#4c0914;--pan:#55101c;--ink:#fff3df;--mute:#eebfae;--gold:#f5c542;--gold2:#b8821a;--red:#d01c2c;--line:rgba(245,197,66,.3);--dela:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) repeating-radial-gradient(circle at 0 100%,transparent 0 18px,rgba(245,197,66,.04) 18px 20px) 0 0/40px 40px;color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hd{background:linear-gradient(180deg,#a80f20,#6a0915);border-bottom:3px solid var(--gold)}
+.hd>div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+h1{font:clamp(30px,5vw,48px)/1.05 var(--dela);margin:0;letter-spacing:-.01em;color:#fff}
+h1 span{color:var(--gold)}
+.hd p{margin:0;color:var(--mute);font-size:14px;max-width:34em}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:24px;grid-template-columns:minmax(0,1fr) 330px;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tabs button{flex:1;font:18px var(--dela);padding:12px;border-radius:10px 10px 0 0;border:2px solid var(--line);border-bottom:0;background:var(--bg2);color:var(--mute);cursor:pointer;min-height:48px}
+.tabs button.on{background:var(--gold);color:#4a0610;border-color:var(--gold)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:2px solid var(--gold);border-radius:999px;overflow:hidden}
+.seg button{font:700 15px inherit;font-family:inherit;padding:8px 16px;min-height:44px;background:transparent;color:var(--gold);border:0;cursor:pointer}
+.seg button.on{background:var(--gold);color:#4a0610}
+.go,.go2{font:18px var(--dela);border-radius:12px;padding:10px 20px;min-height:52px;cursor:pointer;border:0;display:inline-flex;gap:10px;align-items:baseline}
+.go{background:linear-gradient(180deg,#ffe07a,var(--gold) 50%,#d9a22a);color:#4a0610;box-shadow:0 4px 0 var(--gold2)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold2)}
+.go2{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.go small,.go2 small{font:700 13px "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+.go.stop{background:#fff3df;box-shadow:0 4px 0 #b8a58a}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;color:var(--mute);margin:0 0 14px}
+.res{min-height:3.2em;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.res.big{background:var(--gold);color:#4a0610;font-weight:700;border-color:var(--gold)}
+.res b{font-family:var(--dela);font-weight:400}
+.tks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 12px}
+@media(max-width:560px){.tks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tk{position:relative;aspect-ratio:1.75;border-radius:8px;background:radial-gradient(130% 100% at 15% 0%,#ff5552,var(--red) 55%,#8c0a1c);border:2px solid var(--gold);box-shadow:inset 0 0 0 3px #8c0a1c,inset 0 0 0 4px rgba(245,197,66,.55),0 3px 0 rgba(0,0,0,.35);padding:7px 9px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.tk::before{content:"";position:absolute;right:-22%;top:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,rgba(245,197,66,.22) 0 2px,transparent 2px 7px);pointer-events:none}
+.tk-h{display:flex;justify-content:space-between;gap:4px;font-size:11px;font-weight:700;color:var(--gold);white-space:nowrap;line-height:1.2;position:relative}
+.tk-k,.tk-n{font:12px/1 var(--dela);position:relative;white-space:nowrap}
+.tk-k b{font-size:clamp(16px,1.8vw,20px);font-weight:400;margin-right:2px}
+.tk-n b{font-size:clamp(17px,2vw,23px);font-weight:400;letter-spacing:.03em;margin-right:2px}
+.cell{display:grid;gap:6px;animation:flip .55s var(--d,0ms) both}
+.lab{text-align:center;font-size:13px;font-weight:700;padding:3px 4px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell.hit .lab{background:#fff3df;color:#6a0915}
+.cell.top .lab{background:var(--gold);color:#4a0610}
+.cell.top .tk{box-shadow:inset 0 0 0 3px #8c0a1c,inset 0 0 0 4px rgba(245,197,66,.55),0 0 0 3px var(--gold),0 0 24px rgba(245,197,66,.7)}
+.cell.miss .tk{filter:saturate(.45) brightness(.72)}
+@keyframes flip{from{transform:perspective(700px) rotateY(88deg);opacity:0}to{transform:none;opacity:1}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat span{display:block;font-size:13px;color:var(--mute)}
+.stat b{font:clamp(18px,2.4vw,24px)/1.2 var(--dela);font-weight:400;white-space:nowrap}
+.stat b.plus{color:var(--gold)}
+h2{font:22px/1.2 var(--dela);margin:0 0 10px;color:var(--gold)}
+h3{font:18px/1.3 var(--dela);margin:22px 0 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.got td{color:var(--gold);font-weight:700}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:10px 0;min-height:44px}
+.side{background:#fff8ea;color:#2a0509;border-radius:12px;padding:18px;border:3px solid var(--gold)}
+.side h2{color:#a80f20}
+.side table{font-size:14px}
+.side td,.side th{border-color:#ead7b8;vertical-align:top;color:#2a0509}
+.side td:first-child{white-space:nowrap;font-weight:700}
+.side td:first-child small{display:block;font-weight:400;color:#7a4a40}
+.side .nb{font:15px/1.5 var(--dela)}
+.side .nb small{font:700 12px "Zen Kaku Gothic New",sans-serif;color:#7a4a40;margin-right:4px}
+.side p{font-size:13px;color:#5c3a33;margin:10px 0 0}
+.side .go2{color:#a80f20;border-color:#a80f20;font-size:16px;min-height:44px;margin-top:12px;width:100%;justify-content:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-bottom:14px}
+.opts label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:700}
+select,input[type=number]{font:16px inherit;font-family:inherit;padding:9px 10px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);width:100%}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;margin:6px 0 14px}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}}
+.big .tk{padding:14px 18px;border-width:3px}
+.big .tk-h{font-size:14px}
+.big .tk-k{font-size:18px}.big .tk-k b{font-size:clamp(28px,4vw,40px)}
+.big .tk-n{font-size:18px}.big .tk-n b{font-size:clamp(32px,5.4vw,54px)}
+.big .lab{font-size:16px;padding:6px}
+.big .cell{animation:none}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.figs .stat b{font-size:clamp(17px,2.2vw,22px)}
+.meter{position:relative;height:16px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.meter i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0}
+.meter u{position:absolute;top:0;bottom:0;left:33.333%;width:2px;background:#fff}
+.mlab{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+footer{max-width:1240px;margin:0 auto;color:var(--mute);font-size:13px;padding:0 max(4vw,16px) 32px}
+@media(prefers-reduced-motion:reduce){.cell{animation:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.ctrl .seg{flex:1 1 100%}.seg button{flex:1}.go,.go2{flex:1 1 40%;flex-direction:column;align-items:center;gap:0;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header class="band hd"><div>
+  <h1>年末ジャンボ<br><span>シミュレーター</span></h1>
+  <p>2026年の等級表（1等7億円・前後賞合わせて10億円）で、1ユニット2000万枚あたりの本数どおりに抽せんします。1枚300円。</p>
+</div></header>
+
+<main class="band wrap">
+  <div>
+    <div class="tabs" role="tablist">
+      <button id="tab-ten" class="on" role="tab">10連モード</button>
+      <button id="tab-until" role="tab">出るまでモード</button>
+    </div>
+
+    <section id="v-ten">
+      <div class="ctrl">
+        <div class="seg" id="ten-type"><button data-v="bara" class="on">バラ</button><button data-v="ren">連番</button></div>
+        <button id="ten-go" class="go">10連を引く <small>3,000円</small></button>
+        <button id="ten-go10" class="go2">10連×10回 <small>3万円</small></button>
+      </div>
+      <p class="hint">バラも連番も下1ケタが0〜9でそろうので、10枚に1枚は必ず7等（300円）。連番は同じ組の続き番号なので、1等が出ると前後賞もついてきます。</p>
+      <p class="res" id="ten-res"></p>
+      <div class="tks" id="ten-tks"></div>
+      <div class="stats" id="ten-stats"></div>
+      <h3>等級別の当せん回数</h3>
+      <div class="scroll"><table id="ten-tab"></table></div>
+      <button id="ten-reset" class="link">10連の記録をリセット</button>
+    </section>
+
+    <section id="v-until" hidden>
+      <div class="opts">
+        <label>狙う等級<select id="u-target"></select></label>
+        <label>1年に買う枚数（年数の換算用）<input id="u-year" type="number" min="10" step="10" value="30"></label>
+      </div>
+      <div class="ctrl">
+        <div class="seg" id="u-type"><button data-v="bara" class="on">バラ</button><button data-v="ren">連番</button></div>
+        <div class="seg" id="u-speed"><button data-v="slow">ゆっくり</button><button data-v="fast">速い</button><button data-v="max" class="on">最速</button></div>
+        <button id="u-go" class="go">当たるまで買う</button>
+      </div>
+      <div class="stage">
+        <div class="big" id="u-tk"></div>
+        <div class="figs" id="u-figs"></div>
+      </div>
+      <div class="mlab"><span id="u-mlab"></span><span>白線＝平均</span></div>
+      <div class="meter"><i id="u-meter"></i><u></u></div>
+      <p class="res" id="u-res" style="margin-top:14px"></p>
+      <h3>この挑戦の当せん内訳</h3>
+      <div class="scroll"><table id="u-tab"></table></div>
+      <h3>これまでの挑戦</h3>
+      <div class="scroll"><table id="u-hist"></table></div>
+      <button id="u-reset" class="link">挑戦の記録を消す</button>
+    </section>
+  </div>
+
+  <aside class="side">
+    <h2>当せん番号</h2>
+    <div class="scroll"><table id="side-tab"></table></div>
+    <button id="redraw" class="go2">抽せんし直す</button>
+    <p>1枚あたりの期待値は約150円（還元率 約50%）。等級と本数は2026年の発表（23ユニット）を1ユニットに割ったもの。当せん番号はこのページが作った架空の番号です。</p>
+  </aside>
+</main>
+<footer>組は01〜200組、番号は100000〜199999番。1枚が複数の等級に当たる場合は高いほうだけを数えます。</footer>
+
+<script>
+{
+const P=[['1等','1等',7e8,1],['1等前後賞','前後賞',1.5e8,2],['2等','2等',1e8,1],['3等','3等',1e7,2],['4等','4等',1e6,60],['1等組違い賞','組違い',1e5,199],['5等','5等',1e4,60000],['6等','6等',3000,200000],['7等','7等',300,2000000]].map(([name,short,amt,cnt])=>({name,short,amt,cnt}));
+const ORDER=[0,1,5,2,3,4,6,7,8],UNIT=2e7,PRICE=300,AMT=P.map(p=>p.amt);
+const TARGETS=[[0,'1等（7億円）'],[1,'前後賞以上（1億5000万円〜）'],[2,'2等以上（1億円〜）'],[3,'3等以上（1000万円〜）'],[4,'4等以上（100万円〜）'],[5,'組違い賞以上（10万円〜）'],[6,'5等以上（1万円〜）']];
+const $=id=>document.getElementById(id);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pad=(n,w)=>String(n).padStart(w,'0');
+function jp(n){n=Math.round(n);const s=n<0?'-':'';n=Math.abs(n);if(n<1e4)return s+n.toLocaleString('ja-JP');const c=Math.floor(n/1e12),o=Math.floor(n%1e12/1e8),m=Math.floor(n%1e8/1e4),r=n%1e4;return s+(c?c+'兆':'')+(o?o+'億':'')+(m?m+'万':'')+(r&&n<1e8?r:'')}
+const yen=n=>jp(n)+'円';
+const signYen=n=>(n>0?'+':'')+yen(n);
+
+let S={ten:{n:0,won:0,c:Array(9).fill(0)},runs:[]};
+const KEY='jumbo-sim-v1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---- 抽せん ---- */
+let W,EX=new Map(),FLAG=new Uint8Array(100000);
+function newDraw(){
+  const used=new Set(),key=(k,n)=>k*1e6+n;
+  const pick=(lo,hi)=>{let k,n;do{k=ri(1,200);n=ri(lo,hi)}while(used.has(key(k,n)));used.add(key(k,n));return{k,n}};
+  const w1=pick(100001,199998);used.add(key(w1.k,w1.n-1));used.add(key(w1.k,w1.n+1));
+  const w2=[pick(100000,199999)],w3=[pick(100000,199999),pick(100000,199999)];
+  const w4=[];while(w4.length<3){const d=ri(0,9),n=ri(100000,199999);if(n!==w1.n&&!w4.some(x=>x.n===n))w4.push({d,n})}
+  const w5=[];while(w5.length<3){const s=ri(0,999);if(!w5.includes(s))w5.push(s)}
+  let w6;do{w6=ri(0,99)}while(w5.some(s=>s%100===w6));
+  let w7;do{w7=ri(0,9)}while(w7===w6%10||w5.some(s=>s%10===w7));
+  W={w1,w2,w3,w4,w5,w6,w7};
+  EX=new Map([[key(w1.k,w1.n),0],[key(w1.k,w1.n-1),1],[key(w1.k,w1.n+1),1],[key(w2[0].k,w2[0].n),2],[key(w3[0].k,w3[0].n),3],[key(w3[1].k,w3[1].n),3]]);
+  FLAG.fill(0);
+  [w1.n-1,w1.n,w1.n+1,w2[0].n,w3[0].n,w3[1].n,...w4.map(x=>x.n)].forEach(n=>FLAG[n-100000]=1);
+  renderSide();
+}
+function judge(k,n){
+  if(FLAG[n-100000]){
+    const e=EX.get(k*1e6+n);if(e!==undefined)return e;
+    const d=k%10,w4=W.w4;for(let i=0;i<3;i++)if(w4[i].n===n&&w4[i].d===d)return 4;
+    if(n===W.w1.n)return 5;
+  }
+  const s=n%1000,w5=W.w5;if(s===w5[0]||s===w5[1]||s===w5[2])return 6;
+  if(n%100===W.w6)return 7;
+  if(n%10===W.w7)return 8;
+  return -1;
+}
+function renderSide(){
+  const {w1,w2,w3,w4,w5,w6,w7}=W,kn=x=>`${x.k}組 ${x.n}番`;
+  const rows=[[0,kn(w1)],[1,`${w1.k}組 ${w1.n-1}番<br>${w1.k}組 ${w1.n+1}番`],[5,`<small>1等と同じ番号で組違い</small>${w1.n}番`],[2,kn(w2[0])],[3,w3.map(kn).join('<br>')],[4,w4.map(x=>`<small>各組下1ケタ</small>${x.d}組 ${x.n}番`).join('<br>')],[6,w5.map(s=>`<small>各組共通 下3ケタ</small>${pad(s,3)}番`).join('<br>')],[7,`<small>各組共通 下2ケタ</small>${pad(w6,2)}番`],[8,`<small>各組共通 下1ケタ</small>${w7}番`]];
+  $('side-tab').innerHTML=rows.map(([i,t])=>`<tr><td>${P[i].name}<small>${yen(P[i].amt)}</small></td><td class="nb">${t}</td></tr>`).join('');
+}
+
+/* ---- 券 ---- */
+const ticket=(x,i)=>{const r=x.r,cls=r<0?'miss':r<=5?'hit top':'hit';return `<div class="cell ${cls}" style="--d:${i*80}ms"><div class="tk"><div class="tk-h"><span>年末ジャンボ宝くじ</span><span>2026</span></div><div class="tk-k"><b>${pad(x.k,2)}</b>組</div><div class="tk-n"><b>${x.n}</b>番</div></div><div class="lab">${r<0?'はずれ':P[r].short+' '+yen(P[r].amt)}</div></div>`};
+function pack(type){
+  const t=[];
+  if(type==='ren'){const k=ri(1,200),b=100000+ri(0,9999)*10;for(let i=0;i<10;i++)t.push({k,n:b+i})}
+  else for(let i=0;i<10;i++)t.push({k:ri(1,200),n:100000+ri(0,9999)*10+i});
+  t.forEach(x=>x.r=judge(x.k,x.n));return t;
+}
+const segVal=id=>$(id).querySelector('.on').dataset.v;
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+
+function tally(el,c,n){
+  el.innerHTML=`<thead><tr><th>等級</th><th class="num">当せん金</th><th class="num">確率</th><th class="num">回数</th><th class="num">平均だと</th></tr></thead><tbody>`+ORDER.map(i=>{const p=P[i],ex=n*p.cnt/UNIT;return `<tr class="${c[i]&&i<=5?'got':''}"><td>${p.name}</td><td class="num">${yen(p.amt)}</td><td class="num">1/${jp(Math.round(UNIT/p.cnt))}</td><td class="num">${jp(c[i])}</td><td class="num">${ex<10?ex.toFixed(ex<.01?4:2):jp(ex)}</td></tr>`}).join('')+'</tbody>';
+}
+const stat=(l,v,cls='')=>`<div class="stat"><span>${l}</span><b class="${cls}">${v}</b></div>`;
+
+/* ---- 10連 ---- */
+function renderTenStats(){
+  const T=S.ten,sp=T.n*PRICE,net=T.won-sp;
+  $('ten-stats').innerHTML=stat('買った枚数',jp(T.n)+'枚')+stat('使った金額',yen(sp))+stat('当せん金',yen(T.won))+stat('収支',signYen(net),net>=0?'plus':'')+stat('回収率',sp?(T.won/sp*100).toFixed(1)+'%':'—');
+  tally($('ten-tab'),T.c,T.n);
+}
+function doTen(times){
+  const type=segVal('ten-type'),c=Array(9).fill(0);let won=0,last,best=9;
+  for(let t=0;t<times;t++){last=pack(type);last.forEach(x=>{if(x.r>=0){c[x.r]++;won+=AMT[x.r];S.ten.c[x.r]++;if(x.r<best)best=x.r}})}
+  S.ten.n+=times*10;S.ten.won+=won;
+  $('ten-tks').innerHTML=last.map(ticket).join('');
+  const list=ORDER.filter(i=>c[i]).map(i=>`${P[i].name}×${c[i]}`).join('、');
+  const spent=times*10*PRICE,big=best<=5;
+  $('ten-res').className='res'+(big?' big':'');
+  $('ten-res').innerHTML=(big?`<b>${P[best].name} ${yen(P[best].amt)}</b> 当せん！ `:'')+`${times*10}枚（${yen(spent)}）で ${list} → 当せん金 <b>${yen(won)}</b>（収支 ${signYen(won-spent)}）`+(times>1?'<br>下の券は最後の10枚です。':'');
+  renderTenStats();save();
+}
+
+/* ---- 出るまで ---- */
+$('u-target').innerHTML=TARGETS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+const RATE={slow:200,fast:5e5,max:Infinity};
+let run=null,shown={n:0,won:0,c:Array(9).fill(0),last:{k:1,n:100000,r:-1}};
+const expN=tg=>UNIT/P.slice(0,tg+1).reduce((a,p)=>a+p.cnt,0);
+function perYear(){return Math.max(10,+$('u-year').value||30)}
+function yearsTxt(n){const y=n/perYear();return y<1?'1年未満':'約'+jp(y)+'年'}
+function renderUntil(R){
+  const sp=R.n*PRICE,net=R.won-sp,tg=+$('u-target').value,e=expN(tg),ratio=R.n/e;
+  $('u-tk').innerHTML=ticket(R.last,0);
+  $('u-figs').innerHTML=stat('買った枚数',jp(R.n)+'枚')+stat('使った金額',yen(sp))+stat('当せん金',yen(R.won))+stat('収支',signYen(net),net>=0?'plus':'')+stat('かかった年数',yearsTxt(R.n))+stat('回収率',sp?(R.won/sp*100).toFixed(1)+'%':'—');
+  $('u-mlab').textContent=`平均でかかる約${jp(e)}枚（${yen(e*PRICE)}）の ${(ratio*100).toFixed(ratio<.1?2:1)}%`;
+  $('u-meter').style.width=Math.min(100,ratio/3*100)+'%';
+  tally($('u-tab'),R.c,R.n);
+}
+function renderHist(){
+  $('u-hist').innerHTML=S.runs.length?`<thead><tr><th>狙い</th><th>結果</th><th class="num">枚数</th><th class="num">使った金額</th><th class="num">収支</th><th class="num">年数</th></tr></thead><tbody>`+S.runs.slice(0,20).map(r=>`<tr><td>${r.tl}</td><td>${r.res}</td><td class="num">${jp(r.n)}枚</td><td class="num">${yen(r.n*PRICE)}</td><td class="num">${signYen(r.won-r.n*PRICE)}</td><td class="num">${r.y}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td>まだ挑戦していません。「当たるまで買う」を押してください。</td></tr></tbody>';
+}
+function setRunning(on){
+  $('u-go').textContent=on?'止める':'当たるまで買う';$('u-go').classList.toggle('stop',on);
+  ['u-target','u-year','redraw','tab-ten'].forEach(id=>$(id).disabled=on);
+  $('u-type').querySelectorAll('button').forEach(b=>b.disabled=on);
+}
+function startUntil(){
+  if(run){finish(null);return}
+  const tg=+$('u-target').value;
+  run={tg,ren:segVal('u-type')==='ren',rate:RATE[segVal('u-speed')],n:0,won:0,c:Array(9).fill(0),last:{k:1,n:100000,r:-1},acc:0,prev:performance.now()};
+  $('u-res').className='res';$('u-res').textContent='購入中…';
+  setRunning(true);requestAnimationFrame(loop);
+}
+function loop(now){
+  const R=run;if(!R)return;
+  const dt=Math.min(100,now-R.prev);R.prev=now;
+  let packs=Infinity;if(R.rate!==Infinity){R.acc+=R.rate*dt/1000;packs=Math.floor(R.acc/10);R.acc-=packs*10}
+  const tEnd=performance.now()+30,c=R.c,tg=R.tg;let p=0,hit=null,won=0,k,b,n,r,i;
+  while(p<packs){
+    if(R.ren){k=1+(Math.random()*200|0);b=100000+(Math.random()*10000|0)*10;for(i=0;i<10;i++){n=b+i;r=judge(k,n);if(r>=0){c[r]++;won+=AMT[r];if(r<=tg&&(!hit||r<hit.r))hit={k,n,r}}}}
+    else for(i=0;i<10;i++){k=1+(Math.random()*200|0);n=100000+(Math.random()*10000|0)*10+i;r=judge(k,n);if(r>=0){c[r]++;won+=AMT[r];if(r<=tg&&(!hit||r<hit.r))hit={k,n,r}}}
+    p++;if(hit)break;
+    if((p&2047)===0&&performance.now()>tEnd)break;
+  }
+  R.n+=p*10;R.won+=won;
+  if(p)R.last=hit||{k,n,r};
+  renderUntil(R);
+  if(hit)finish(hit);else requestAnimationFrame(loop);
+}
+function finish(hit){
+  const R=run;run=null;setRunning(false);if(!R||!R.n){$('u-res').textContent='止めました。';return}
+  const tl=TARGETS.find(t=>t[0]===R.tg)[1].replace(/（.*$/,''),y=yearsTxt(R.n),life=R.n/perYear()/80;
+  S.runs.unshift({tl,res:hit?P[hit.r].name+'当せん':'途中でやめた',n:R.n,won:R.won,y});save();renderHist();
+  const el=$('u-res');
+  if(hit){
+    el.className='res big';
+    el.innerHTML=`<b>${P[hit.r].name} ${yen(P[hit.r].amt)}</b> 当せん！ ${jp(R.n)}枚目、${yen(R.n*PRICE)}使って当たりました。1年${perYear()}枚ずつなら${y}${life>=1?`（人生80年の約${jp(life)}回分）`:''}。収支は ${signYen(R.won-R.n*PRICE)}。`;
+  }else{el.className='res';el.textContent=`${jp(R.n)}枚（${yen(R.n*PRICE)}）で止めました。まだ当たっていません。`}
+}
+
+/* ---- 共通 ---- */
+function tab(which){
+  const ten=which==='ten';$('tab-ten').classList.toggle('on',ten);$('tab-until').classList.toggle('on',!ten);
+  $('v-ten').hidden=!ten;$('v-until').hidden=ten;
+}
+$('tab-ten').addEventListener('click',()=>tab('ten'));
+$('tab-until').addEventListener('click',()=>tab('until'));
+$('ten-go').addEventListener('click',()=>doTen(1));
+$('ten-go10').addEventListener('click',()=>doTen(10));
+$('ten-reset').addEventListener('click',()=>{S.ten={n:0,won:0,c:Array(9).fill(0)};save();renderTenStats();$('ten-res').className='res';$('ten-res').textContent='記録をリセットしました。';});
+$('u-go').addEventListener('click',startUntil);
+$('u-reset').addEventListener('click',()=>{S.runs=[];save();renderHist()});
+$('u-target').addEventListener('change',()=>renderUntil(shown));
+$('redraw').addEventListener('click',()=>{newDraw();$('ten-res').className='res';$('ten-res').textContent='新しい当せん番号で抽せんしました。';});
+
+function start(d){
+  let saved=d&&d.ten?d:null;
+  if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+  if(saved&&saved.ten&&Array.isArray(saved.ten.c)&&saved.ten.c.length===9)S={ten:saved.ten,runs:Array.isArray(saved.runs)?saved.runs:[]};
+  newDraw();renderHist();renderUntil(shown);
+  if(S.ten.n===0)doTen(1);else{renderTenStats();$('ten-tks').innerHTML=pack(segVal('ten-type')).map(x=>({...x,r:x.r})).map(ticket).join('').replace(/class="cell [^"]*"/g,'class="cell miss"').replace(/<div class="lab">[^<]*<\/div>/g,'<div class="lab">？</div>');$('ten-res').textContent=`前回までの記録: ${jp(S.ten.n)}枚。「10連を引く」で続きを引けます。`}
+  window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
