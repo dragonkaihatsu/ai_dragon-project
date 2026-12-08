@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>年末ジャンボ シミュレーター</title>
-<meta name="claude:search" content="年末ジャンボ宝くじの当せんシミュレーター。10枚ずつ引いて券をめくる10連モードと、狙った等級が当たるまで自動で買い続ける出るまでモードがある。赤と金の宝くじ券のデザインで、使った金額・当せん金・収支・かかった年数を表示し、ハズレくじは白い紙の山になって積もり、東京タワーや富士山と高さを比べる。宝くじ、ロト、ガチャの確率体験ツール。">
+<meta name="claude:search" content="年末ジャンボ宝くじの当せんシミュレーター。10枚ずつ引いて券をめくる10連モード、狙った等級が当たるまで自動で買い続ける出るまでモード、99万円など金額を入れてまとめ買いする金額モードがある。赤と金の宝くじ券のデザインで、使った金額・当せん金・収支・かかった年数を表示し、ハズレくじは白い紙の山になって積もり、東京タワーや富士山と高さを比べる。宝くじ、ロト、ガチャの確率体験ツール。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
@@ -111,14 +111,20 @@ select,input[type=number]{font:16px inherit;font-family:inherit;padding:9px 10px
 .big .lab{font-size:16px;padding:6px}
 .big .cell{animation:none}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.figs .stat b{font-size:clamp(17px,2.2vw,22px)}
+.figs .stat b{font-size:clamp(15px,1.7vw,20px);white-space:normal;overflow-wrap:anywhere}
 .meter{position:relative;height:16px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
 .meter i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0}
 .meter u{position:absolute;top:0;bottom:0;left:33.333%;width:2px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer;white-space:nowrap}
+.chips button.on{border-color:var(--gold);color:var(--gold)}
+.mcalc{display:grid;gap:4px;align-content:end}
+.mcalc span{font-size:13px;color:var(--mute);font-weight:700}
+.mcalc b{font:22px/1.3 var(--dela);color:var(--gold)}
 .mlab{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 footer{max-width:1240px;margin:0 auto;color:var(--mute);font-size:13px;padding:0 max(4vw,16px) 32px}
 @media(prefers-reduced-motion:reduce){.cell,.pile .d{animation:none}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.ctrl .seg{flex:1 1 100%}.seg button{flex:1}.go,.go2{flex:1 1 40%;flex-direction:column;align-items:center;gap:0;white-space:nowrap}}
+@media(max-width:600px){.tabs button{font-size:14px;padding:10px 4px}table{font-size:13px}th,td{padding:6px 4px}.ctrl .seg{flex:1 1 100%}.seg button{flex:1}.go,.go2{flex:1 1 40%;flex-direction:column;align-items:center;gap:0;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -132,6 +138,7 @@ footer{max-width:1240px;margin:0 auto;color:var(--mute);font-size:13px;padding:0
     <div class="tabs" role="tablist">
       <button id="tab-ten" class="on" role="tab">10連モード</button>
       <button id="tab-until" role="tab">出るまでモード</button>
+      <button id="tab-money" role="tab">金額で買う</button>
     </div>
 
     <section id="v-ten">
@@ -198,6 +205,42 @@ footer{max-width:1240px;margin:0 auto;color:var(--mute);font-size:13px;padding:0
       <div class="scroll"><table id="u-hist"></table></div>
       <button id="u-reset" class="link">挑戦の記録を消す</button>
     </section>
+
+    <section id="v-money" hidden>
+      <div class="opts">
+        <label>使う金額（円）<input id="m-yen" type="number" min="3000" step="3000" value="990000" inputmode="numeric"></label>
+        <div class="mcalc"><span>買える枚数</span><b id="m-n"></b></div>
+      </div>
+      <div class="chips" id="m-chips"></div>
+      <div class="ctrl">
+        <div class="seg" id="m-type"><button data-v="bara" class="on">バラ</button><button data-v="ren">連番</button></div>
+        <button id="m-go" class="go">この金額で買う</button>
+      </div>
+      <p class="hint">3,000円（10枚）単位で買います。端数は切り捨て、上限は60億円（2000万枚＝1ユニット全部）。</p>
+      <p class="res" id="m-res"></p>
+      <div class="stage">
+        <div class="big" id="m-tk"></div>
+        <div class="figs" id="m-figs"></div>
+      </div>
+      <div class="pile" id="m-pile">
+        <svg viewBox="0 0 400 230" role="img" aria-label="ハズレくじの山"><ellipse cx="200" cy="216" rx="196" ry="10" fill="rgba(0,0,0,.35)"/><g class="slips"></g></svg>
+        <div>
+          <p class="say">あなたの使用した金額は</p>
+          <p class="amt"></p>
+          <p class="say">です。</p>
+          <p class="hgt"></p>
+          <p class="joke"></p>
+          <p class="sub nxt"></p>
+          <p class="sub buy"></p>
+          <p class="sub note">ハズレくじ1枚の厚さを0.1mmとして計算。値段はだいたいの目安です。</p>
+        </div>
+      </div>
+      <h3>等級別の当せん</h3>
+      <div class="scroll"><table id="m-tab"></table></div>
+      <h3>これまでの購入</h3>
+      <div class="scroll"><table id="m-hist"></table></div>
+      <button id="m-reset" class="link">購入の記録を消す</button>
+    </section>
   </div>
 
   <aside class="side">
@@ -221,7 +264,7 @@ function jp(n){n=Math.round(n);const s=n<0?'-':'';n=Math.abs(n);if(n<1e4)return 
 const yen=n=>jp(n)+'円';
 const signYen=n=>(n>0?'+':'')+yen(n);
 
-let S={ten:{n:0,won:0,c:Array(9).fill(0)},runs:[]};
+let S={ten:{n:0,won:0,c:Array(9).fill(0)},runs:[],buys:[]};
 const KEY='jumbo-sim-v1';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -348,7 +391,7 @@ function renderHist(){
 }
 function setRunning(on){
   $('u-go').textContent=on?'止める':'当たるまで買う';$('u-go').classList.toggle('stop',on);
-  ['u-target','u-year','redraw','tab-ten'].forEach(id=>$(id).disabled=on);
+  ['u-target','u-year','redraw','tab-ten','tab-money'].forEach(id=>$(id).disabled=on);
   $('u-type').querySelectorAll('button').forEach(b=>b.disabled=on);
 }
 function startUntil(){
@@ -385,11 +428,68 @@ function finish(hit){
   }else{el.className='res';el.textContent=`${jp(R.n)}枚（${yen(R.n*PRICE)}）で止めました。まだ当たっていません。`}
 }
 
+/* ---- 金額で買う ---- */
+const MAXT=2e7,EVT=P.reduce((a,p)=>a+p.amt*p.cnt,0)/UNIT;
+const CHIPS=[3000,30000,300000,990000,3e6,3e7,3e8,3e9];
+$('m-chips').innerHTML=CHIPS.map(v=>`<button data-v="${v}">${yen(v)}</button>`).join('');
+const mCount=()=>Math.min(MAXT,Math.max(0,Math.floor((+$('m-yen').value||0)/3000))*10);
+function mCalc(){
+  const n=mCount(),v=+$('m-yen').value||0;
+  $('m-n').textContent=n?`${jp(n)}枚（${jp(n/10)}セット）`:'—';
+  $('m-chips').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v));
+}
+$('m-yen').addEventListener('input',mCalc);
+$('m-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('m-yen').value=b.dataset.v;mCalc()});
+function pois(l){if(l>30){const u=Math.random()||1e-9,v=Math.random();return Math.max(0,Math.round(l+Math.sqrt(l)*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)))}let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1}
+const someone=n=>n/10*PRICE+P.slice(0,8).reduce((a,p)=>a+p.amt*pois(n*p.cnt/UNIT),0);
+let mrun=null;
+function setMoneyBusy(on){['m-go','m-yen','tab-ten','tab-until','redraw'].forEach(id=>$(id).disabled=on);$('m-type').querySelectorAll('button').forEach(b=>b.disabled=on)}
+function startMoney(){
+  if(mrun||run)return;
+  const n=mCount();
+  if(!n){$('m-res').className='res';$('m-res').textContent='3,000円以上を入れてください。';return}
+  mrun={n,done:0,ren:segVal('m-type')==='ren',won:0,c:Array(9).fill(0),best:null};
+  setMoneyBusy(true);$('m-res').className='res';$('m-res').textContent='購入中…';
+  requestAnimationFrame(mloop);
+}
+function mloop(){
+  const R=mrun,c=R.c,tEnd=performance.now()+30;let k,b,n,r,i,won=0;
+  const hit=()=>{c[r]++;won+=AMT[r];if(!R.best||r<R.best.r)R.best={k,n,r}};
+  while(R.done<R.n){
+    if(R.ren){k=1+(Math.random()*200|0);b=100000+(Math.random()*10000|0)*10;for(i=0;i<10;i++){n=b+i;r=judge(k,n);if(r>=0)hit()}}
+    else for(i=0;i<10;i++){k=1+(Math.random()*200|0);n=100000+(Math.random()*10000|0)*10+i;r=judge(k,n);if(r>=0)hit()}
+    R.done+=10;
+    if(R.done%20480===0&&performance.now()>tEnd)break;
+  }
+  R.won+=won;
+  if(R.done<R.n){$('m-res').textContent=`購入中… ${jp(R.done)}枚 / ${jp(R.n)}枚（${(R.done/R.n*100).toFixed(0)}%）`;requestAnimationFrame(mloop);return}
+  finishMoney(R);
+}
+function finishMoney(R){
+  mrun=null;setMoneyBusy(false);
+  const sp=R.n*PRICE,net=R.won-sp,best=R.best,ev=R.n*EVT;
+  let rank=1;for(let t=0;t<99;t++)if(someone(R.n)>R.won)rank++;
+  $('m-tk').innerHTML=ticket(best,0);
+  $('m-figs').innerHTML=stat('買った枚数',jp(R.n)+'枚')+stat('使った金額',yen(sp))+stat('当せん金',yen(R.won))+stat('収支',signYen(net),net>=0?'plus':'')+stat('いちばんの当たり',P[best.r].short+' '+yen(P[best.r].amt))+stat('回収率',(R.won/sp*100).toFixed(1)+'%');
+  const el=$('m-res');el.className='res'+(best.r<=4?' big':'');
+  el.innerHTML=(best.r<=4?`<b>${P[best.r].name} ${yen(P[best.r].amt)}</b> 当せん！ `:'')+`${yen(sp)}で${jp(R.n)}枚買って、当せん金は <b>${yen(R.won)}</b>（収支 ${signYen(net)}）。平均（期待値）は約${yen(ev)}。同じ金額を100人が買ったら、あなたは上から<b>${rank}番目</b>くらいです。`;
+  const pl=$('m-pile');pl.dataset.n=0;pl.querySelector('.slips').innerHTML='';
+  renderPile('m-pile',R.n-sum(R.c),sp,true);
+  tally($('m-tab'),R.c,R.n);
+  S.buys.unshift({n:R.n,won:R.won,best:P[best.r].name,rank});S.buys=S.buys.slice(0,50);save();renderBuys();
+}
+function renderBuys(){
+  $('m-hist').innerHTML=S.buys.length?`<thead><tr><th class="num">使った金額</th><th class="num">当せん金</th><th class="num">収支</th><th>いちばんの当たり</th><th class="num">100人中</th></tr></thead><tbody>`+S.buys.slice(0,20).map(r=>`<tr><td class="num">${yen(r.n*PRICE)}</td><td class="num">${yen(r.won)}</td><td class="num">${signYen(r.won-r.n*PRICE)}</td><td>${r.best}</td><td class="num">${r.rank}位</td></tr>`).join('')+'</tbody>':'<tbody><tr><td>まだ買っていません。金額を入れて「この金額で買う」を押してください。</td></tr></tbody>';
+}
+$('m-go').addEventListener('click',startMoney);
+$('m-reset').addEventListener('click',()=>{S.buys=[];save();renderBuys()});
+
 /* ---- 共通 ---- */
 function tab(which){
-  const ten=which==='ten';$('tab-ten').classList.toggle('on',ten);$('tab-until').classList.toggle('on',!ten);
-  $('v-ten').hidden=!ten;$('v-until').hidden=ten;
+  ['ten','until','money'].forEach(t=>{$('tab-'+t).classList.toggle('on',t===which);$('v-'+t).hidden=t!==which});
+  if(which==='money'&&!S.buys.length&&!mrun&&!$('m-figs').innerHTML)startMoney();
 }
+$('tab-money').addEventListener('click',()=>tab('money'));
 $('tab-ten').addEventListener('click',()=>tab('ten'));
 $('tab-until').addEventListener('click',()=>tab('until'));
 $('ten-go').addEventListener('click',()=>doTen(1));
@@ -403,8 +503,8 @@ $('redraw').addEventListener('click',()=>{newDraw();$('ten-res').className='res'
 function start(d){
   let saved=d&&d.ten?d:null;
   if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
-  if(saved&&saved.ten&&Array.isArray(saved.ten.c)&&saved.ten.c.length===9)S={ten:saved.ten,runs:Array.isArray(saved.runs)?saved.runs:[]};
-  newDraw();renderHist();renderUntil(shown);
+  if(saved&&saved.ten&&Array.isArray(saved.ten.c)&&saved.ten.c.length===9)S={ten:saved.ten,runs:Array.isArray(saved.runs)?saved.runs:[],buys:Array.isArray(saved.buys)?saved.buys:[]};
+  newDraw();renderHist();renderUntil(shown);mCalc();renderBuys();renderPile('m-pile',0,0,false);
   if(S.ten.n===0)doTen(1);else{renderTenStats();$('ten-tks').innerHTML=pack(segVal('ten-type')).map(x=>({...x,r:x.r})).map(ticket).join('').replace(/class="cell [^"]*"/g,'class="cell miss"').replace(/<div class="lab">[^<]*<\/div>/g,'<div class="lab">？</div>');$('ten-res').textContent=`前回までの記録: ${jp(S.ten.n)}枚。「10連を引く」で続きを引けます。`}
   window.claude?.hot?.snapshot?.(()=>S);
 }
