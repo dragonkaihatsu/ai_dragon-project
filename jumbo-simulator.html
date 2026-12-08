@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>年末ジャンボ シミュレーター</title>
-<meta name="claude:search" content="年末ジャンボ宝くじの当せんシミュレーター。10枚ずつ引いて券をめくる10連モードと、狙った等級が当たるまで自動で買い続ける出るまでモードがある。赤と金の宝くじ券のデザインで、使った金額・当せん金・収支・かかった年数を表示する。宝くじ、ロト、ガチャの確率体験ツール。">
+<meta name="claude:search" content="年末ジャンボ宝くじの当せんシミュレーター。10枚ずつ引いて券をめくる10連モードと、狙った等級が当たるまで自動で買い続ける出るまでモードがある。赤と金の宝くじ券のデザインで、使った金額・当せん金・収支・かかった年数を表示し、ハズレくじは白い紙の山になって積もり、東京タワーや富士山と高さを比べる。宝くじ、ロト、ガチャの確率体験ツール。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
@@ -59,7 +59,21 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .cell.hit .lab{background:#fff3df;color:#6a0915}
 .cell.top .lab{background:var(--gold);color:#4a0610}
 .cell.top .tk{box-shadow:inset 0 0 0 3px #8c0a1c,inset 0 0 0 4px rgba(245,197,66,.55),0 0 0 3px var(--gold),0 0 24px rgba(245,197,66,.7)}
-.cell.miss .tk{filter:saturate(.45) brightness(.72)}
+.cell.miss .tk{background:#fbfaf6;border-color:#e2ddd2;box-shadow:0 3px 0 rgba(0,0,0,.35);color:#d2ccc0}
+.cell.miss .tk::before{background:repeating-radial-gradient(circle,rgba(0,0,0,.035) 0 2px,transparent 2px 7px)}
+.cell.miss .tk-h{color:#d8d2c6}
+.pile{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;margin:20px 0;padding:16px;border-radius:12px;background:linear-gradient(180deg,#24030a,#4c0914);border:1px solid var(--line)}
+@media(max-width:640px){.pile{grid-template-columns:minmax(0,1fr)}}
+.pile svg{width:100%;height:auto;display:block}
+.pile p{margin:0}
+.pile .say{font-size:15px;color:var(--mute)}
+.pile .amt{font:clamp(28px,4.6vw,44px)/1.15 var(--dela);color:#fff;overflow-wrap:anywhere}
+.pile .hgt{font:clamp(17px,2.2vw,21px)/1.35 var(--dela);color:var(--gold);margin-top:12px}
+.pile .joke{font-weight:700;font-size:17px;margin:6px 0 4px}
+.pile .sub{font-size:14px;color:var(--mute);margin-top:4px}
+.pile .note{font-size:13px;opacity:.8}
+.pile .d{animation:drop .6s cubic-bezier(.5,0,.9,.6) both}
+@keyframes drop{from{transform:translateY(-140px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
 @keyframes flip{from{transform:perspective(700px) rotateY(88deg);opacity:0}to{transform:none;opacity:1}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:18px 0}
 .stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -103,7 +117,7 @@ select,input[type=number]{font:16px inherit;font-family:inherit;padding:9px 10px
 .meter u{position:absolute;top:0;bottom:0;left:33.333%;width:2px;background:#fff}
 .mlab{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 footer{max-width:1240px;margin:0 auto;color:var(--mute);font-size:13px;padding:0 max(4vw,16px) 32px}
-@media(prefers-reduced-motion:reduce){.cell{animation:none}}
+@media(prefers-reduced-motion:reduce){.cell,.pile .d{animation:none}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.ctrl .seg{flex:1 1 100%}.seg button{flex:1}.go,.go2{flex:1 1 40%;flex-direction:column;align-items:center;gap:0;white-space:nowrap}}
 </style>
 </head>
@@ -129,6 +143,19 @@ footer{max-width:1240px;margin:0 auto;color:var(--mute);font-size:13px;padding:0
       <p class="hint">バラも連番も下1ケタが0〜9でそろうので、10枚に1枚は必ず7等（300円）。連番は同じ組の続き番号なので、1等が出ると前後賞もついてきます。</p>
       <p class="res" id="ten-res"></p>
       <div class="tks" id="ten-tks"></div>
+      <div class="pile" id="ten-pile">
+        <svg viewBox="0 0 400 230" role="img" aria-label="ハズレくじの山"><ellipse cx="200" cy="216" rx="196" ry="10" fill="rgba(0,0,0,.35)"/><g class="slips"></g></svg>
+        <div>
+          <p class="say">あなたの使用した金額は</p>
+          <p class="amt"></p>
+          <p class="say">です。</p>
+          <p class="hgt"></p>
+          <p class="joke"></p>
+          <p class="sub nxt"></p>
+          <p class="sub buy"></p>
+          <p class="sub note">ハズレくじ1枚の厚さを0.1mmとして計算。値段はだいたいの目安です。</p>
+        </div>
+      </div>
       <div class="stats" id="ten-stats"></div>
       <h3>等級別の当せん回数</h3>
       <div class="scroll"><table id="ten-tab"></table></div>
@@ -152,6 +179,19 @@ footer{max-width:1240px;margin:0 auto;color:var(--mute);font-size:13px;padding:0
       <div class="mlab"><span id="u-mlab"></span><span>白線＝平均</span></div>
       <div class="meter"><i id="u-meter"></i><u></u></div>
       <p class="res" id="u-res" style="margin-top:14px"></p>
+      <div class="pile" id="u-pile">
+        <svg viewBox="0 0 400 230" role="img" aria-label="ハズレくじの山"><ellipse cx="200" cy="216" rx="196" ry="10" fill="rgba(0,0,0,.35)"/><g class="slips"></g></svg>
+        <div>
+          <p class="say">あなたの使用した金額は</p>
+          <p class="amt"></p>
+          <p class="say">です。</p>
+          <p class="hgt"></p>
+          <p class="joke"></p>
+          <p class="sub nxt"></p>
+          <p class="sub buy"></p>
+          <p class="sub note">ハズレくじ1枚の厚さを0.1mmとして計算。値段はだいたいの目安です。</p>
+        </div>
+      </div>
       <h3>この挑戦の当せん内訳</h3>
       <div class="scroll"><table id="u-tab"></table></div>
       <h3>これまでの挑戦</h3>
@@ -219,6 +259,39 @@ function renderSide(){
   $('side-tab').innerHTML=rows.map(([i,t])=>`<tr><td>${P[i].name}<small>${yen(P[i].amt)}</small></td><td class="nb">${t}</td></tr>`).join('');
 }
 
+/* ---- ハズレの山 ---- */
+const LM=[['1円玉の厚さ',.0015,'まだまだ序の口。'],['スマホの厚さ',.008,'ポケットに入らなくなってきました。'],['単三電池の長さ',.05,'机の上にちょこんと積もっています。'],['500mlペットボトル',.2,'輪ゴムでは束ねられません。'],['2Lペットボトル',.31,'捨てるのにも勇気がいる量です。'],['小学1年生の身長',1.2,'ランドセルの子と背比べできます。'],['大人の身長',1.7,'ついにあなたの背を追い越しました。'],['バスケットのゴール',3.05,'ダンクシュートができる高さです。'],['2階建ての家',7,'2階の窓から手が届きます。'],['奈良の大仏',15,'大仏さまと目が合いました。'],['牛久大仏',120,'巨大な大仏さまと肩を並べました。'],['東京タワー',333,'展望台から初日の出が見えそうです。'],['東京スカイツリー',634,'電波のじゃまにならないか心配です。'],['富士山',3776,'日本一の山より高いハズレの山。'],['エベレスト',8849,'登るには酸素ボンベが必要です。'],['飛行機の飛ぶ高さ',10000,'機長からアナウンスが入りそうです。'],['国際宇宙ステーション',400000,'宇宙飛行士に見つかりました。']].map(([name,h,q])=>({name,h,q}));
+const ITEMS=[['缶ジュース',150,'本'],['ラーメン',1000,'杯'],['焼肉食べ放題',4000,'回'],['ゲーム機',50000,'台'],['海外旅行',300000,'回'],['軽自動車',2e6,'台'],['一戸建て',4e7,'軒'],['都心のタワーマンション',2e8,'戸'],['プライベートジェット',5e9,'機']].map(([name,p,u])=>({name,p,u}));
+const THICK=.0001,MAXS=700,PK=190/Math.sqrt(MAXS),SL=1.02;
+const trim=v=>v.replace(/\.0+$/,'').replace(/(\.\d*?)0+$/,'$1');
+function len(m){if(m<.01)return trim((m*1000).toFixed(1))+'mm';if(m<1)return trim((m*100).toFixed(1))+'cm';if(m<1000)return trim(m.toFixed(m<10?2:1))+'m';const km=m/1000;return km<100?trim(km.toFixed(1))+'km':jp(km)+'km'}
+const rnd=(i,j)=>{const x=Math.sin(i*12.9898+j*78.233)*43758.5453;return x-Math.floor(x)};
+function slips(a,b,anim){
+  let o='';
+  for(let i=a;i<b;i++){
+    const h=PK*Math.sqrt(i+1),dx=(rnd(i,1)*2-1)*h*SL,y=214-(h-Math.abs(dx)/SL)*(.9+.1*rnd(i,4));
+    const f=rnd(i,3)<.25?'#e9e3d6':'#fff',dl=Math.min(1600,(i-a)*(b-a>12?14:80));
+    o+=`<g${anim?` class="d" style="animation-delay:${dl}ms"`:''}><rect x="-8" y="-4.5" width="16" height="9" rx="1" fill="${f}" stroke="#cfc8ba" stroke-width=".6" transform="translate(${(200+dx).toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd(i,2)*360).toFixed(0)})"/></g>`;
+  }
+  return o;
+}
+function renderPile(id,miss,spent,anim){
+  const el=$(id),g=el.querySelector('.slips'),show=Math.min(miss,MAXS),prev=+(el.dataset.n||0);
+  if(show!==prev){if(show<prev||!anim)g.innerHTML=slips(0,show,false);else g.insertAdjacentHTML('beforeend',slips(prev,show,true));el.dataset.n=show}
+  const h=miss*THICK,q=s=>el.querySelector(s);
+  q('.amt').textContent=yen(spent);
+  q('.hgt').textContent=`ハズレくじ ${jp(miss)}枚 → 積み上げると高さ ${len(h)}`;
+  let L=null;for(const x of LM)if(x.h<=h)L=x;
+  const N=LM.find(x=>x.h>h);
+  if(!miss)q('.joke').textContent='まだハズレはありません。';
+  else if(!L)q('.joke').textContent=`まだ${LM[0].name}（${len(LM[0].h)}）にも届きません。`;
+  else{const r=h/L.h;q('.joke').textContent=(r<1.2?`${L.name}並みです！`:`${L.name}（${len(L.h)}）の約${r<10?r.toFixed(1):jp(r)}倍です！`)+L.q}
+  q('.nxt').textContent=N?`あと${jp(Math.ceil((N.h-h)/THICK))}枚ハズレると${N.name}（${len(N.h)}）に届きます。`:'';
+  let I=null;for(const x of ITEMS)if(x.p<=spent)I=x;
+  q('.buy').textContent=I?`${I.name}（約${yen(I.p)}）なら${jp(Math.floor(spent/I.p))}${I.u}分のお金です。`:'';
+}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+
 /* ---- 券 ---- */
 const ticket=(x,i)=>{const r=x.r,cls=r<0?'miss':r<=5?'hit top':'hit';return `<div class="cell ${cls}" style="--d:${i*80}ms"><div class="tk"><div class="tk-h"><span>年末ジャンボ宝くじ</span><span>2026</span></div><div class="tk-k"><b>${pad(x.k,2)}</b>組</div><div class="tk-n"><b>${x.n}</b>番</div></div><div class="lab">${r<0?'はずれ':P[r].short+' '+yen(P[r].amt)}</div></div>`};
 function pack(type){
@@ -236,8 +309,9 @@ function tally(el,c,n){
 const stat=(l,v,cls='')=>`<div class="stat"><span>${l}</span><b class="${cls}">${v}</b></div>`;
 
 /* ---- 10連 ---- */
-function renderTenStats(){
+function renderTenStats(anim){
   const T=S.ten,sp=T.n*PRICE,net=T.won-sp;
+  renderPile('ten-pile',T.n-sum(T.c),sp,anim);
   $('ten-stats').innerHTML=stat('買った枚数',jp(T.n)+'枚')+stat('使った金額',yen(sp))+stat('当せん金',yen(T.won))+stat('収支',signYen(net),net>=0?'plus':'')+stat('回収率',sp?(T.won/sp*100).toFixed(1)+'%':'—');
   tally($('ten-tab'),T.c,T.n);
 }
@@ -250,7 +324,7 @@ function doTen(times){
   const spent=times*10*PRICE,big=best<=5;
   $('ten-res').className='res'+(big?' big':'');
   $('ten-res').innerHTML=(big?`<b>${P[best].name} ${yen(P[best].amt)}</b> 当せん！ `:'')+`${times*10}枚（${yen(spent)}）で ${list} → 当せん金 <b>${yen(won)}</b>（収支 ${signYen(won-spent)}）`+(times>1?'<br>下の券は最後の10枚です。':'');
-  renderTenStats();save();
+  renderTenStats(true);save();
 }
 
 /* ---- 出るまで ---- */
@@ -267,6 +341,7 @@ function renderUntil(R){
   $('u-mlab').textContent=`平均でかかる約${jp(e)}枚（${yen(e*PRICE)}）の ${(ratio*100).toFixed(ratio<.1?2:1)}%`;
   $('u-meter').style.width=Math.min(100,ratio/3*100)+'%';
   tally($('u-tab'),R.c,R.n);
+  renderPile('u-pile',R.n-sum(R.c),sp,false);
 }
 function renderHist(){
   $('u-hist').innerHTML=S.runs.length?`<thead><tr><th>狙い</th><th>結果</th><th class="num">枚数</th><th class="num">使った金額</th><th class="num">収支</th><th class="num">年数</th></tr></thead><tbody>`+S.runs.slice(0,20).map(r=>`<tr><td>${r.tl}</td><td>${r.res}</td><td class="num">${jp(r.n)}枚</td><td class="num">${yen(r.n*PRICE)}</td><td class="num">${signYen(r.won-r.n*PRICE)}</td><td class="num">${r.y}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td>まだ挑戦していません。「当たるまで買う」を押してください。</td></tr></tbody>';
