@@ -99,4 +99,12 @@ Robots|can carry|dishes|ロボットは|運べる|料理を & they|can help|rest
 robots|can reduce|costs|ロボットは|減らせる|費用を
 owners|do not have to pay|them|店主は|払わなくてよい|ロボットに(毎月のお金を)
 they|can offer|better food|彼ら(店主)は|出せる|より良い料理を
-robots|will become|more common|ロボットは|〜になるだろう|もっと普通`};
+robots|will become|more common|ロボットは|〜になるだろう|もっと普通`,
+m_o3:`it|is|a good idea|それ(現金なしだけにすること)は|〜である|良い考え
+it|saves|time|それは|節約する|時間を
+Customers|can pay|quickly with a card or a smartphone|客は|払える|カードやスマホですぐに & they|do not have to wait|in long lines|彼ら(客)は|待たなくてよい|長い列で
+Workers|do not need|to count money|働く人は|必要がない|お金を数える
+it|is|safer for stores|それは|〜である|店にとってより安全
+thieves|have|less reason to break in|泥棒たちは|持つ|押し入る理由を、より少なく
+Some elderly people|may have|trouble at first|一部の高齢者は|〜かもしれない|最初は困る & store workers|can show|them how to pay|店員は|見せられる|彼ら(高齢者)に払い方を
+cashless stores|are|a good idea|現金を使わない店は|〜である|良い考え`};
