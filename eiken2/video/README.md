@@ -1,15 +1,19 @@
-# 図解動画「なぜ英語は順番が大事なの?」
+# 図解動画
 
-- `why-order.mp4` … 完成動画(仮の音声つき)
-- `voiceroid台本.txt` … VOICEROIDに貼る台本。1行が1つの音声(全21行)
-- `voiceroid台本(名前つき).txt` … 「先生＞」「生徒＞」つき。声の名前に置きかえて使う
-- `script.json` … 台本と字幕 / `scene.html` … 図 / `build.py` … 組み立て
+| フォルダー | 題名 |
+|---|---|
+| `1-order` | なぜ英語は順番が大事なの? |
+| `2-connect` | つなぐ言葉は1つだけ(for と接続詞) |
+| `3-idiom` | 熟語は「小さい言葉の絵」で覚える |
+
+フォルダーの中: 完成動画(仮の音声)、`voiceroid台本.txt`(1行が1つの音声)、`script.json`(台本と字幕)、`scenes.js`(図)。
+共通: `scene.html`(図の部品)、`build.py`(組み立て)。
 
 ## VOICEROIDの声に差しかえる
 
-1. 台本を1行ずつ、別々の wav に書き出す(`01.wav` 〜 `21.wav`)。
-2. `voice/` に入れる。表記が必要なら `voice/credit.txt` に1行で書く。
-3. `python3 build.py` を実行する。動画の長さは声に合わせて自動で変わる。
+1. 台本を1行ずつ、別々の wav に書き出す(`01.wav` から順番に)。
+2. 動画のフォルダーに `voice/` を作って入れる。表記が必要なら `voice/credit.txt` に1行で書く。
+3. `python3 build.py 2-connect` のように実行する。動画の長さは声に合わせて自動で変わる。
 
 必要なもの: Python(numpy, soundfile)、Node.js(playwright)、ffmpeg。仮の音声で作るときは pyopenjtalk-plus。
 wav は公開リポジトリに入らないよう、git の対象から外している。
