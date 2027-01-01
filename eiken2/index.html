@@ -44,8 +44,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:t
 .op input{appearance:none;flex:none;width:20px;height:27px;border:1.5px solid var(--rose);border-radius:50%;margin:0}.op input:checked{background:var(--ink);border-color:var(--ink)}
 .done .ans{font-weight:700;box-shadow:inset 0 0 0 2px var(--rose)}.ex{display:none;margin:10px 0 0;padding:10px 14px;background:light-dark(#fbdde2,#46202b);font-size:15px;max-width:none}.done .ex{display:block}
 .v{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-bottom:1px solid var(--line);padding:7px 0;align-items:center}
-.v b{font-size:18px}.v .m{margin-left:10px}.v .c{display:block;color:var(--soft);font-size:15px}.v input{width:22px;height:22px;accent-color:var(--rose);justify-self:center}.v label{display:grid;height:44px;align-items:center}
-.hide .m{background:var(--line);color:transparent;cursor:pointer;border-radius:3px}.hide .m.s{background:none;color:inherit}
+.v b{font-size:18px}.v .j{display:block;font-size:14px;color:var(--soft)}.v .m{margin-left:10px}.v .c{display:block;color:var(--soft);font-size:15px}.v input{width:22px;height:22px;accent-color:var(--rose);justify-self:center}.v label{display:grid;height:44px;align-items:center}
+.hide .m{background:var(--line);color:transparent;cursor:pointer;border-radius:3px}.hide .j{display:none}.hide .m.s{background:none;color:inherit}
 .g{padding:14px 0;border-bottom:1px solid var(--line)}.g h3{margin:0 0 4px;font-size:18px}.g p{margin:0 0 4px}
 textarea{width:100%;min-height:190px;font:17px/1.65 "Source Serif 4",Georgia,serif;padding:14px;border:1.5px solid var(--rose);background:var(--bg);color:var(--ink);border-radius:4px}
 details{margin:12px 0}summary{cursor:pointer;font-weight:700;color:var(--rose);padding:9px 0}
@@ -71,7 +71,7 @@ footer{background:var(--band);color:#fff;padding:28px max(5vw,16px);font-size:14
 <p style="margin-top:14px">一次に合格すると、約7分の面接(二次試験)に進みます。満点650点、合格基準460点です。</p>
 <h3>8週間の進め方</h3><div class="cols"><ol id="plan"></ol><div><p><b>毎日の30分</b></p><ul><li>単語20個を、意味を隠して確認する(10分)</li><li>その週の単元を読み、問題を解く(15分)</li><li>解いた英文かリスニング原稿を1つ音読する(5分)</li></ul></div></div></div></section>
 
-<section id="vocab"><div><h2>単語は「組み合わせ」で覚える</h2><p>単語だけでなく、よく一緒に使う語までまとめて覚えると、大問1にも作文にも使えます。覚えたらチェックを入れてください。</p>
+<section id="vocab"><div><h2>単語は「組み合わせ」で覚える</h2><p>単語だけでなく、よく一緒に使う語までまとめて覚えると、大問1にも作文にも使えます。覚えたらチェックを入れてください。例文はすべて書き下ろしです。同じ150語句は、<a href="tango/" id="tango">単語帳アプリ</a>でも覚えられます。</p>
 <div class="bar"><select id="vsel" aria-label="分野"></select><button id="vhide" aria-pressed="false">意味を隠す</button><button id="vleft" aria-pressed="false">未習得だけ</button><span id="vcount"></span></div><div id="vlist" class="cols"></div></div></section>
 
 <section id="grammar"><div><h2>長文と作文を支える文法10項目</h2><p>現在の大問1は語彙・熟語が中心です。文法は、長文を正しく読み、作文で減点されないために使います。</p><div id="glist" class="cols"></div><h3>確認問題</h3><div id="g"></div></div></section>
@@ -103,7 +103,7 @@ footer{background:var(--band);color:#fff;padding:28px max(5vw,16px);font-size:14
 <p>入室、問題カードの黙読(20秒)、音読、質問4つの順に進みます。聞き取れないときは <span class="en">Could you say that again, please?</span> と自然に聞き返しましょう。沈黙を続けないことが大切です。</p>
 <div class="pass en"><h4>Refilling Bottles</h4><p id="card">Plastic waste has become a serious problem around the world. Many products, such as shampoo and detergent, are sold in bottles that are thrown away after use. Now, some stores offer machines for refilling bottles, and by doing so they help customers reduce plastic waste. Such services are likely to become more common as more people think about the environment.</p></div>
 <div class="bar"><button id="read">音読の見本を聞く</button></div>
-<p class="en">Your story should begin with this sentence: <b>One day, Mr. and Mrs. Mori were talking at a supermarket.</b></p>
+<p class="en">First sentence of your story: <b>One day, Mr. and Mrs. Mori were talking at a supermarket.</b></p>
 <div class="panels" id="panels"></div><div id="iv"></div></div></section>
 <footer><p>問題文・解説はすべてこのテキストのために作ったオリジナルで、過去問の転載ではありません。日本英語検定協会の公認教材ではありません。</p><p>試験形式は2026年度の公開情報に基づきます。受験前に<a href="https://www.eiken.or.jp/eiken/exam/grade_2/">英検公式サイト</a>で最新情報と過去問を確認してください。時間配分と学習計画は目安です。</p><p><button id="reset">学習記録を消す</button></p></footer>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+<script src="tango/words.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

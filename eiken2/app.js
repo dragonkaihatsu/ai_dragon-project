@@ -28,7 +28,7 @@ const draw=()=>{
 const V=Object.entries(VOCAB).flatMap(([t,s])=>s.split('\n').map(l=>[t,...l.split('|')]));
 $('vsel').innerHTML=`<option value="">すべて(${V.length})</option>`+Object.keys(VOCAB).map(t=>`<option value="${t}">${t}(${V.filter(v=>v[0]===t).length})</option>`).join('');
 const vocab=()=>{const t=$('vsel').value,left=$('vleft').getAttribute('aria-pressed')==='true';
-  $('vlist').innerHTML=V.map((v,i)=>[v,i]).filter(([v])=>(!t||v[0]===t)&&!(left&&S.v[v[1]])).map(([v,i])=>`<div class="v"><div><b class="en">${v[1]}</b><span class="m">${v[2]}</span><span class="c en">${v[3]}</span></div><label><input type="checkbox" id="v-${i}" aria-label="${v[1]}を覚えた" ${S.v[v[1]]?'checked':''}></label></div>`).join('')||'<p>この分野はすべて覚えました。</p>';vc()};
+  $('vlist').innerHTML=V.map((v,i)=>[v,i]).filter(([v])=>(!t||v[0]===t)&&!(left&&S.v[v[1]])).map(([v,i])=>`<div class="v"><div><b class="en">${v[1]}</b><span class="m">${v[2]}</span><span class="c en">${v[3]}</span><span class="c en">${v[4].replace(/\*(.+?)\*/,"<b style=\"font-size:inherit\">$1</b>")}</span><span class="j">${v[5]}</span></div><label><input type="checkbox" id="v-${i}" aria-label="${v[1]}を覚えた" ${S.v[v[1]]?'checked':''}></label></div>`).join('')||'<p>この分野はすべて覚えました。</p>';vc()};
 const vc=()=>$('vcount').textContent=`覚えた語 ${V.filter(v=>S.v[v[1]]).length} / ${V.length}`;
 $('vsel').onchange=vocab;
 const press=b=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
@@ -68,4 +68,5 @@ const boot=()=>{for(const w of[...WS,...WO]){$(w[0]).value=S.w[w[0]]||'';count(w
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch{}
 boot();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?.(d=>{if(d?.a){S={...S,...d};boot()}});
+if(window.claude)$('tango').href='https://claude.ai/artifact/P7SFZNoDuCEcGtAL2huFnd';
 }
