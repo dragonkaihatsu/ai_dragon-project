@@ -149,3 +149,6 @@ be supposed to|〜することになっている|be supposed to meet at six|You 
 end up|結局〜になる|end up staying home|We missed the bus and *ended up* walking home.|バスに乗り遅れ、結局歩いて帰ることになった。
 no longer|もはや〜ない|no longer available|The clock tower *no longer* rings at noon.|その時計塔はもう正午に鳴らない。
 sooner or later|遅かれ早かれ|find out sooner or later|*Sooner or later*, she will notice the broken vase.|遅かれ早かれ、彼女は割れた花瓶に気づくだろう。`};
+// 語の難しさ(1=やさしい 3=難しい)。どちらにもない語は2。学習者の正解率が出ると、アプリ側で補正する
+const EASY='environment,waste,discover,produce,increase,decrease,recycle,temperature,material,customer,community,improve,provide,replace,traditional,government,education,experience,knowledge,ability,avoid,allow,medicine,exercise,repair,deliver,attend,experiment,necessary,convenient,similar,recently,especially,disaster,surface,put off,take part in,look forward to,depend on,no longer,get along with,in spite of,by accident'.split(',');
+const HARD='extinct,habitat,absorb,evidence,artificial,analyze,labor,profit,establish,invest,regulation,supply,employer,surgery,symptom,ingredient,treatment,purchase,reluctant,vague,precise,temporary,approximately,eventually,deserve,admire,anxious,turn down,take after,make up for,bring about,result in,call off,on behalf of,in terms of,at random,for good,in the long run,as far as I\'m concerned,point out'.split(',');

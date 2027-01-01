@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>英検2級 単語帳</title>
-<meta name="claude:search" content="英検2級の150語句をオリジナル例文で覚える単語帳アプリ。リングつきの単語カードをめくり、忘れた頃に復習が出る。例文の穴うめテストと検索できる一覧つき。Eiken Grade 2 vocabulary flashcards with spaced repetition, like Anki.">
+<meta name="claude:search" content="英検2級の150語句をオリジナル例文で覚える単語帳アプリ。リングつきの単語カードをめくり、忘れた頃に復習が出る。正解率に合わせて難しさが5段階で変わる穴うめテストと検索できる一覧つき。Eiken Grade 2 vocabulary flashcards with spaced repetition, like Anki.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c42745"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="2級単語帳">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
@@ -24,6 +24,8 @@ button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:6p
 .col{color:var(--soft);font-size:18px;margin:8px 0 0}.mean{font-size:24px;font-weight:700;color:var(--rose);margin:14px 0 10px}.ex{font-size:19px;line-height:1.5;margin:0}.ex b{color:var(--rose)}.ja{font-size:15px;color:var(--soft);margin:8px 0 0}.tip{color:var(--soft);font-size:15px;margin:22px 0 0}
 .act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.act button{min-height:58px;font-size:17px}.fill{background:#fff;color:#c42745}
 #opts{display:grid;gap:8px;margin-top:12px}#opts button{background:var(--card);color:var(--ink);border-color:transparent;text-align:left;font-size:18px}#opts .ok{background:#fff;color:#c42745;border-color:#26242a;box-shadow:0 0 0 2px #26242a}#opts .ng{background:#26242a;color:#fff;text-decoration:line-through}
+#lvl{display:flex;gap:12px;align-items:center;margin:10px 0 2px}#lvl select{flex:none;max-width:48%}#lvl p{margin:0;font-size:14px;line-height:1.45}#lvl span,#lvl b{display:block}
+#tf label{display:block;margin-bottom:8px;font-size:17px}#tf div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#ty{width:100%;background:var(--card);color:var(--ink);font-size:20px;font-weight:400;min-height:52px}.typed{margin:4px 0;font-size:17px;font-weight:700}
 .prog{height:8px;background:#0003;border-radius:4px;overflow:hidden;margin:4px 0}.prog i{display:block;height:100%;background:#fff}
 #list{background:var(--card);color:var(--ink);border-radius:10px;padding:4px 16px}.it{padding:12px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}.it p{margin:2px 0}.it .t{display:flex;justify-content:space-between;gap:10px}.it .t b{font-size:20px}.it .lv{font-size:14px;color:var(--rose);flex:none}.it .ex{font-size:17px}
 #q{width:100%;background:var(--card);color:var(--ink);margin-bottom:10px;font-weight:400}
@@ -32,6 +34,7 @@ dialog{border:0;border-radius:12px;background:var(--card);color:var(--ink);max-w
 <header><h1>英検2級 単語帳</h1><button id="inst">アプリを入れる</button></header>
 <div class="tabs" role="tablist"><button role="tab" id="t-card">カード</button><button role="tab" id="t-quiz">穴うめ</button><button role="tab" id="t-list">一覧</button></div>
 <div class="row"><select id="cat" aria-label="分野"></select><span id="stat"></span></div><div class="prog" aria-hidden="true"><i id="pg"></i></div>
+<div id="lvl" hidden><select id="fix" aria-label="難しさ"></select><p><span id="lt"></span><b id="lr" role="status"></b></p></div>
 <main id="play"><div class="stack"><svg class="ring" viewBox="0 0 58 74" aria-hidden="true"><path d="M29 66C2 62 4 4 29 4S56 62 29 66" fill="none" stroke="#7d828a" stroke-width="6" stroke-linecap="round"/><path d="M26 62C8 54 10 7 27 5" fill="none" stroke="#eef0f2" stroke-width="2"/></svg><div id="card" role="button" tabindex="0" aria-live="polite"></div></div><div id="opts"></div><div class="act" id="act"></div></main>
 <main id="all" hidden><input id="q" type="search" placeholder="英語・日本語で検索" aria-label="検索"><div id="list"></div></main>
 </div>
