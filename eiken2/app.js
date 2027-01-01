@@ -13,8 +13,9 @@ const qHTML=(sec,q)=>{const n=q.length===5&&/^L/.test(q[0]);return `<div class="
 const block=(sec,qs)=>`<div id="b-${sec}">${qs.map(q=>qHTML(sec,q)).join('')}<div class="bar"><button class="main" data-check="${sec}">答え合わせ</button><button data-redo="${sec}">解き直す</button><b data-res="${sec}" role="status"></b></div></div>`;
 const sents=t=>t.split(/(?<=[.?!])\s+/),colBtn='<button data-col aria-pressed="false">色分け: 文の役割を見る</button>';
 const paint=(t,c)=>sents(t).map((x,i)=>`<span class="s ${c[i]}" data-r="${ROLE[c[i]]}">${x}</span>`).join(' '),gist=g=>`<p class="gist" lang="ja"><b>この段落を一言で:</b> ${g}</p>`;
+const oneBtn=k=>`<button class="main" data-one="${k}">1文ずつ読む: だれが・何を</button>`;
 const para=j=>`<div class="pj"><button data-para aria-expanded="false">この段落の訳</button><p lang="ja" hidden>${j}</p></div>`,allBtn='<button data-all aria-pressed="false">ヘルプ: 全部の訳を出す</button>';
-const passage=k=>{let i=0;return `<article class="pass en"><h4>${TEXT[k][0]}</h4><div class="pb">${allBtn}${colBtn}</div>${TEXT[k][1].split('\n').map(p=>p[0]==='#'?`<p class="h">${p.slice(1)}</p>`:(c=>`<p>${paint(p,c[0]).replace(/\( (\d+) \)/g,'<b>( $1 )</b>')}</p>`+gist(c[1])+para(JP[k][i++]))(COL[k][i])).join('')}</article>`};
+const passage=k=>{let i=0;return `<article class="pass en"><h4>${TEXT[k][0]}</h4><div class="pb">${oneBtn(k)}${allBtn}${colBtn}</div>${TEXT[k][1].split('\n').map(p=>p[0]==='#'?`<p class="h">${p.slice(1)}</p>`:(c=>`<p>${paint(p,c[0]).replace(/\( (\d+) \)/g,'<b>( $1 )</b>')}</p>`+gist(c[1])+para(JP[k][i++]))(COL[k][i])).join('')}</article>`};
 $('g').innerHTML=block('g',Q.g);$('p1').innerHTML=block('p1',Q.p1);
 for(const p of['p2','p3'])$(p).innerHTML=['a','b'].map(x=>passage(p+x)+block(p+x,Q[p+x])).join('');
 for(const k of['l1','l2'])$(k).innerHTML=block(k,L[k]);
@@ -39,7 +40,7 @@ $('vhide').onclick=e=>{press(e.target);$('vlist').classList.toggle('hide')};$('v
 $('vlist').onclick=e=>e.target.classList.contains('m')&&e.target.classList.toggle('s');
 $('vlist').onchange=e=>{const w=V[+e.target.id.slice(2)][1];if(e.target.checked)S.v[w]=1;else delete S.v[w];save();vc()};
 // 作文
-const write=([id,h,t,lo,hi,m,p],sum)=>`<h3>${h}</h3><div class="pass en ${sum?'':'sm'}"><div class="pb">${allBtn}${sum?colBtn:''}</div>${t.split('\n').map((x,i)=>`<p>${sum?paint(x,COL[id][i][0]):x}</p>${sum?gist(COL[id][i][1]):''}${para(JP[id][i])}`).join('')}</div><details class="as"><summary>ヘルプ: 1文ずつ書く(書けないときはここから)</summary><p>日本語を読み、自分の英語で1文書いてみます。書けなければヒント、それでも難しければ英文を見て写しましょう。写すのも練習です。</p>${STEP[id].map(([a,j,k],i)=>`<div class="st"><p><b>${i+1}. ${a}</b><br>${j}</p><button data-step="${id}-${i}">ヒントを見る</button><div id="st-${id}-${i}" role="status"></div></div>`).join('')}</details><label for="${id}">あなたの解答(${lo}〜${hi}語)</label><textarea id="${id}" lang="en" spellcheck="false"></textarea><p id="${id}-n" role="status"></p><details><summary>解答例とポイントを見る</summary><div class="pass sm en"><div class="pb">${colBtn}</div><p>${paint(m,COLM[id])}</p></div><p>${words(m)}語。${p}</p></details>`;
+const write=([id,h,t,lo,hi,m,p],sum)=>`<h3>${h}</h3><div class="pass en ${sum?'':'sm'}"><div class="pb">${sum?oneBtn(id):''}${allBtn}${sum?colBtn:''}</div>${t.split('\n').map((x,i)=>`<p>${sum?paint(x,COL[id][i][0]):x}</p>${sum?gist(COL[id][i][1]):''}${para(JP[id][i])}`).join('')}</div><details class="as"><summary>ヘルプ: 1文ずつ書く(書けないときはここから)</summary><p>日本語を読み、自分の英語で1文書いてみます。書けなければヒント、それでも難しければ英文を見て写しましょう。写すのも練習です。</p>${STEP[id].map(([a,j,k],i)=>`<div class="st"><p><b>${i+1}. ${a}</b><br>${j}</p><button data-step="${id}-${i}">ヒントを見る</button><div id="st-${id}-${i}" role="status"></div></div>`).join('')}</details><label for="${id}">あなたの解答(${lo}〜${hi}語)</label><textarea id="${id}" lang="en" spellcheck="false"></textarea><p id="${id}-n" role="status"></p><details><summary>解答例とポイントを見る</summary><div class="pass sm en"><div class="pb">${oneBtn('m_'+id)}${colBtn}</div><p>${paint(m,COLM[id])}</p></div><p>${words(m)}語。${p}</p></details>`;
 $('ws').innerHTML=WS.map(w=>write(w,1)).join('');$('wo').innerHTML=WO.map(w=>write(w,0)).join('');
 const count=([id,,,lo,hi])=>{const n=words($(id).value);$(id+'-n').textContent=!n?'0語':n<lo?`${n}語。あと${lo-n}語`:n>hi?`${n}語。${n-hi}語多い`:`${n}語。語数は範囲内です`};
 for(const w of[...WS,...WO])$(w[0]).oninput=e=>{S.w[w[0]]=e.target.value;save();count(w)};
@@ -61,6 +62,25 @@ const speak=lines=>{stop();const my=run;$('smsg').textContent='';if(!sy){$('smsg
   const en=sy.getVoices().filter(v=>/^en/i.test(v.lang)),f=en.find(v=>/female|samantha|zira|jenny|aria|karen/i.test(v.name))||en[0],m=en.find(v=>v!==f&&/\bmale|daniel|david|guy|alex|fred/i.test(v.name))||en.find(v=>v!==f)||en[0];
   let i=0;const next=()=>{if(my!==run||i>=lines.length)return;const[w,t]=lines[i++],u=new SpeechSynthesisUtterance(clean(t));u.lang='en-US';const v=w==='M'?m:f;if(v)u.voice=v;u.pitch=w==='M'?.8:1.15;u.rate=+$('rate').value;u.onend=()=>setTimeout(next,w==='Q'?0:350);u.onerror=e=>{if(my===run&&!/cancel|interrupt/.test(e.error))$('smsg').textContent='音声を再生できませんでした。答え合わせ後に原稿を確認してください。'};sy.speak(u)};next()};
 $('stop').onclick=stop;$('read').onclick=()=>speak([['W',$('card').textContent]]);
+// 1文ずつモード。F=読んでいる文章、at=何文目、part=文の中の何組目、seen=開いた箱の数。続きの位置は S.f に残す
+let F=null;
+const LAB=[['だれが','(何が)'],['どうする',''],['何を','(どんな・どこへ)']];
+const textOf=k=>k.startsWith('m_')?MODEL[k.slice(2)]:k in TEXT?TEXT[k][1].split('\n').filter(x=>x[0]!=='#').join(' '):WS.find(w=>w[0]===k)[2].split('\n').join(' ');
+// 英文の中で語句の位置を探す(単語の途中には合わせない)
+const spot=(t,w,from)=>{for(let i=t.indexOf(w,from);i>=0;i=t.indexOf(w,i+1))if(!/[A-Za-z]/.test(t[i-1]||' ')&&!/[A-Za-z]/.test(t[i+w.length]||' '))return i;return -1};
+const openOne=k=>{const at=S.f?.[k]||0;F={k,en:sents(textOf(k)),d:SVO[k].split('\n').map(l=>l.split(' & ').map(c=>c.split('|'))),at,part:0,seen:0};if(F.at>=F.en.length)F.at=0;oneDraw();$('one').showModal()};
+const oneDraw=()=>{const{en,d,at,part,seen}=F,N=en.length;$('onp').style.width=at/N*100+'%';$('onn').textContent=at<N?`${at+1}文目 / ${N}文`:'';
+  if(at>=N){$('onb').innerHTML='<p class="ont">全部読めました</p><p>最後に、どんな話だったかを日本語で一言にしてみましょう。</p>';$('ona').innerHTML='<button data-o1="again">最初から</button><button class="main" data-o1="close">閉じる</button>';return}
+  const c=d[at][part],t=en[at];let pos=0,h='',from=0;const hit=[];for(let i=0;i<3;i++){const w=c[i];if(!w)continue;let p=spot(t,w,from);if(p<0)p=spot(t,w,0);if(p<0)continue;hit.push([p,i,w]);from=p+w.length}
+  for(const[p,i,w]of hit.sort((a,b)=>a[0]-b[0])){h+=t.slice(pos,p)+(i<seen?`<mark class="k${i}">${w}</mark>`:w);pos=p+w.length}h+=t.slice(pos);
+  $('onb').innerHTML=`<p class="ont en">${h}</p>${d[at].length>1?`<p class="onm">この文には「だれが」が${d[at].length}回出ます。今は${part+1}回目。</p>`:''}<div class="onx">${LAB.map(([a,s],i)=>i<seen?`<div class="k${i}"><span>${a}</span><b>${c[3+i]||'なし'}</b></div>`:i===seen?`<button data-o1="see" class="k${i}"><span>${a}${s}</span>考えてから押す</button>`:`<div class="wait"><span>${a}</span></div>`).join('')}</div>`;
+  const last=part===d[at].length-1;$('ona').innerHTML=`<button data-o1="back" ${at||part?'':'disabled'}>もどる</button>`+(seen<3?'<button data-o1="all">まとめて見る</button>':`<button class="main" data-o1="next">${last?'次の文へ':'2回目の「だれが」へ'}</button>`)};
+const oneDo=a=>{if(a==='see')F.seen++;else if(a==='all')F.seen=3;else if(a==='close')return $('one').close();else if(a==='again'){F.at=F.part=F.seen=0}
+  else if(a==='next'){if(F.part<F.d[F.at].length-1)F.part++;else{F.at++;F.part=0}F.seen=0}
+  else if(a==='back'){if(F.part)F.part--;else if(F.at){F.at--;F.part=F.d[F.at].length-1}F.seen=3}
+  S.f={...S.f,[F.k]:F.at};save();oneDraw();$('onb').scrollTop=0;($('onb').querySelector('button')||$('ona').querySelector('.main'))?.focus({preventScroll:true})};
+$('onc').onclick=()=>$('one').close();$('ons').onclick=()=>F.at<F.en.length&&speak([['W',F.en[F.at].replace(/\( \d+ \)/,', blank, ')]]);$('one').addEventListener('close',()=>stop());
+$('one').onclick=e=>{const b=e.target.closest('[data-o1]');if(b)oneDo(b.dataset.o1)};
 // ヘルプ
 $('cardj').innerHTML=para(JCARD).replace('この段落の訳','ヘルプ: カードの訳');
 const findQ=id=>Object.values(ALL).flat().find(q=>String(q[0])===id),MODEL=Object.fromEntries([...WS,...WO].map(w=>[w[0],w[5]]));
@@ -78,6 +98,7 @@ document.addEventListener('click',e=>{const d=e.target.dataset||{},B=e.target;
   if('help'in d)help(B,d.help);
   if('para'in d)showP(B,B.nextElementSibling.hidden);
   if('all'in d){const on=B.getAttribute('aria-pressed')!=='true';B.setAttribute('aria-pressed',on);B.textContent=on?'全部の訳を隠す':'ヘルプ: 全部の訳を出す';B.closest('.pass').querySelectorAll('[data-para]').forEach(x=>showP(x,on))}
+  if('one'in d)openOne(d.one);
   if('col'in d){const on=B.closest('.pass').classList.toggle('col');B.setAttribute('aria-pressed',on);B.textContent=on?'色分けを消す':'色分け: 文の役割を見る'}
   if('step'in d)step(B,d.step);
   if(d.play){const q=[...L.l1,...L.l2].find(x=>x[0]===d.play);speak(q[1].split('|').map(l=>[l[0],l[0]==='Q'?'Question. '+l.slice(3):l.slice(3)]))}
