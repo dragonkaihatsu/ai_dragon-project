@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff;color:#26242a;font-family:"Zen Kaku Gothic New","IPAPGothic",sans-serif;font-weight:700;position:relative}
+#top{position:absolute;inset:0 0 auto;height:84px;background:#c42745;color:#fff;font-size:38px;font-weight:900;padding:0 60px;line-height:84px}
+.i{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;white-space:pre-line;line-height:1.25}
+.box{border-radius:22px;font-size:84px}.en{font-family:"Source Serif 4",serif}.seat{border:6px dashed;border-radius:28px;align-items:flex-start;padding-top:14px;font-size:38px}.tag{border-radius:12px;font-size:54px;background:#26242a;color:#fff}
+#sub{position:absolute;left:0;right:0;bottom:0;height:270px;background:#fdecef}#txt{position:absolute;left:290px;right:290px;bottom:0;height:270px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:54px;line-height:1.45;font-weight:900;white-space:pre-line;text-wrap:balance;word-break:auto-phrase}
+.ch{position:absolute;bottom:0;width:250px;height:250px}#a{left:30px}#b{right:30px}</style>
+<div id="top">なぜ英語は順番が大事なの?</div><div id="st"></div><div id="sub"></div><div id="txt"></div>
+<svg id="a" class="ch" viewBox="0 0 250 250"><path d="M40 250q0-82 85-82t85 82z" fill="#3c6fb6"/><circle cx="125" cy="108" r="66" fill="#f7d3bd"/><path d="M58 108Q52 30 125 30t67 78q-18-38-44-42-34 24-90 42z" fill="#3a2f2d"/><circle cx="102" cy="116" r="7"/><circle cx="150" cy="116" r="7"/><path class="m" d="M108 142q17 14 34 0" stroke="#26242a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+<svg id="b" class="ch" viewBox="0 0 250 250"><path d="M48 250V110q0-82 77-82t77 82v140z" fill="#8a5a3c"/><path d="M54 70L44 14l50 26zM196 70l10-56-50 26z" fill="#8a5a3c"/><ellipse cx="125" cy="205" rx="50" ry="52" fill="#ecd3b4"/><circle cx="92" cy="98" r="35" fill="#fff" stroke="#26242a" stroke-width="6"/><circle cx="158" cy="98" r="35" fill="#fff" stroke="#26242a" stroke-width="6"/><circle cx="95" cy="100" r="13"/><circle cx="155" cy="100" r="13"/><path d="M112 124h26l-13 24z" fill="#e8a13a"/></svg>
+<script>
+const R='#ffd0d8',B='#cbe0ff',Y='#ffe28f',G='#ececec';
+const box=(id,x,y,w,t,c,k='')=>({id,x,y,w,h:150,t,c,k:'box '+k}),lab=(id,x,y,w,t,s=46,c='')=>({id,x,y,w,h:80,t,s,c,k:'lab'}),tag=(id,x,y,t)=>({id,x,y,w:84,h:84,t,k:'tag'});
+const fig=(id,x,y,c,t)=>({id,x,y,w:180,h:230,t,c,k:'fig'}),arr=(id,x,y,w,f=1)=>({id,x,y,w,h:90,f,k:'arr'});
+const big=t=>({id:'big',x:160,y:230,w:1600,h:200,t,s:104,k:'lab'});
+const X=[170,710,1250],SW=500;
+const seats=[['する側','#c42745'],['どうする','#2e63b0'],['される側','#a67c00']].map(([t,c],i)=>({id:'seat'+i,x:X[i],y:150,w:SW,h:290,t:`${i+1}番目の席\n${t}`,bc:c,k:'seat'}));
+const word=(id,i,t,c)=>({...box(id,X[i]+30,272,SW-60,t,c,'en')});
+const jp=(a,b)=>[box('kare',a,300,330,'彼',R),tag('ha',a+290,410,'は'),box('wata',b,300,330,'私',Y),tag('wo',b+290,410,'を'),box('tasu',1270,300,420,'助ける',B)];
+const pair=f=>[fig('tom',f?1190:550,510,f?'#a67c00':'#c42745','Tom'),fig('ken',f?550:1190,510,f?'#c42745':'#a67c00','Ken'),arr('ar',790,590,340),lab('arl',790,520,340,'助ける',44)];
+const q=[fig('he',520,420,'#c42745','彼'),fig('me',1220,420,'#a67c00','私')];
+const pron=(n)=>[...['I','he','they'].map((t,i)=>n>0&&({id:'s'+i,x:X[0]+60,y:272+i*150,w:380,h:130,t,c:R,k:'box en'})),...['me','him','them'].map((t,i)=>n>1&&({id:'o'+i,x:X[2]+60,y:272+i*150,w:380,h:130,t,c:Y,k:'box en'})),...(n>1?[0,1,2].map(i=>arr('p'+i,X[0]+500,292+i*150,520)):[])].filter(Boolean);
+const tall=seats.map(s=>({...s,h:600}));
+const S=[[big('彼は私を助ける'),lab('e',160,480,1600,'英語で言うと…?',64,'#c42745')],
+[big('彼は私を助ける'),lab('e',160,480,1600,'英語で言うと…?',64,'#c42745')],
+[{...big('彼は私を助ける'),y:140},...q,arr('qa',790,500,340),arr('qb',790,590,340,-1),{...lab('qq',860,420,200,'?',90,'#c42745')}],
+[box('ja',260,250,600,'日本語',G),box('enb',1060,250,600,'英語',G),lab('j2',260,440,600,'目印 = 名札',64,'#c42745'),lab('e2',1060,440,600,'目印 = ?',64,'#c42745')],
+[lab('h',160,150,1600,'日本語: 名札で分かる',60),...jp(230,750),lab('l1',230,520,330,'する側',50,'#c42745'),lab('l2',750,520,330,'される側',50,'#8a6700')],
+[lab('h',160,150,1600,'順番を入れかえても…',60),...jp(750,230),lab('l1',750,520,330,'する側',50,'#c42745'),lab('l2',230,520,330,'される側',50,'#8a6700'),lab('same',160,650,1600,'意味は同じ',76,'#c42745')],
+[lab('h',160,150,1600,'順番を入れかえても…',60),...jp(750,230),lab('l1',750,520,330,'する側',50,'#c42745'),lab('l2',230,520,330,'される側',50,'#8a6700'),lab('same',160,650,1600,'意味は同じ',76,'#c42745')],
+[lab('h',160,150,1600,'英語の名前: 名札がない',60),box('w1',330,320,380,'Tom',G,'en'),box('w2',770,320,380,'Ken',G,'en'),box('w3',1210,320,380,'helps',G,'en'),lab('no',160,540,1600,'どちらが助ける側?',64,'#c42745')],
+[lab('h',160,150,1600,'英語の名前: 名札がない',60),box('w1',330,320,380,'Tom',G,'en'),box('w2',770,320,380,'Ken',G,'en'),box('w3',1210,320,380,'helps',G,'en'),lab('no',160,540,1600,'どちらが助ける側?',64,'#c42745')],
+[...seats,lab('pl',160,540,1600,'英語: 場所で分かる',76,'#c42745')],
+[...seats,word('w1',0,'Tom',R),word('w3',1,'helps',B),word('w2',2,'Ken',Y),...pair(0)],
+[...seats,word('w2',0,'Ken',R),word('w3',1,'helps',B),word('w1',2,'Tom',Y),...pair(1)],
+[...seats,word('w2',0,'Ken',R),word('w3',1,'helps',B),word('w1',2,'Tom',Y),...pair(1)],
+[...tall,lab('sh',X[1],400,SW,'座る席で\n形が変わる',56,'#c42745')],
+[...tall,...pron(1)],[...tall,...pron(2)],
+[...seats,word('s1',0,'He',R),word('v',1,'helps',B),word('o0',2,'me',Y),fig('he',550,510,'#c42745','彼'),fig('me',1190,510,'#a67c00','私'),arr('ar',790,590,340),lab('arl',790,520,340,'助ける',44)],
+[box('k1',260,300,620,'する側?',R),box('k2',1040,300,620,'される側?',Y),lab('k3',260,480,620,'I / he / they',60),lab('k4',1040,480,620,'me / him / them',60),lab('h',160,150,1600,'その人は…',64)],
+[...seats,word('a1',0,'?',R),word('a2',1,'?',B),word('a3',2,'?',Y),lab('qq2',160,500,1600,'彼らは彼女を助ける',84)],
+[...seats,word('a1',0,'They',R),word('a2',1,'help',B),word('a3',2,'her',Y),lab('qq2',160,500,1600,'彼らは彼女を助ける',84)],
+[box('ja',260,200,600,'日本語',G),box('enb',1060,200,600,'英語',G),lab('j2',260,390,600,'名札で分かる',68,'#c42745'),lab('e2',1060,390,600,'場所で分かる',68,'#c42745'),box('f1',1060,520,190,'1',R),box('f2',1265,520,190,'2',B),box('f3',1470,520,190,'3',Y),box('g1',330,520,210,'彼',R),tag('gt',500,610,'は'),box('g2',590,520,210,'私',Y),tag('gu',760,610,'を'),lab('cr',160,722,1600,'CREDIT',26,'#6a5d62')]];
+const mixv=(a,b,t)=>a+(b-a)*t,ease=t=>1-(1-t)**3;
+const draw1=(o,x,y,w,h,op)=>{const s=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${op};`;
+ if(o.k==='arr')return `<svg class="i" style="${s}" viewBox="0 0 ${w} ${h}"><g transform="${o.f<0?`translate(${w}) scale(-1 1)`:''}"><path d="M10 ${h/2}H${w-50}" stroke="#26242a" stroke-width="12"/><path d="M${w-60} ${h/2-34}L${w-6} ${h/2}l-54 34z" fill="#26242a"/></g></svg>`;
+ if(o.k==='fig')return `<svg class="i" style="${s}" viewBox="0 0 180 230"><circle cx="90" cy="44" r="38" fill="${o.c}"/><path d="M28 178q0-88 62-88t62 88z" fill="${o.c}"/><text x="90" y="222" font-size="42" font-weight="700" text-anchor="middle">${o.t}</text></svg>`;
+ if(o.k==='seat')return `<div class="i seat" style="${s}border-color:${o.bc};color:${o.bc}">${o.t}</div>`;
+ return `<div class="i ${o.k}" style="${s}${o.k==='lab'?`font-size:${o.s}px;color:${o.c||'inherit'}`:o.c?`background:${o.c}`:''}">${o.t}</div>`};
+window.LINES=[];window.CREDIT='';
+window.show=(n,t)=>{const A=n?S[n-1]:[],Bn=S[n],e=ease(t);let h='';
+ for(const o of A)if(!Bn.some(b=>b.id===o.id)&&t<.5)h+=draw1(o,o.x,o.y,o.w,o.h,1-t*2);
+ const order=[...Bn].sort((a,b)=>(b.k==='seat')-(a.k==='seat'));
+ for(const o of order){const p=A.find(a=>a.id===o.id);h+=p?draw1(o,mixv(p.x,o.x,e),mixv(p.y,o.y,e),mixv(p.w,o.w,e),mixv(p.h,o.h,e),1):draw1(o,o.x,o.y+(1-e)*30,o.w,o.h,Math.max(0,t*1.4-.4))}
+ document.getElementById('st').innerHTML=h.replace('CREDIT',CREDIT);const l=LINES[n],T=document.getElementById('txt');T.textContent=l.sub;T.style.color=l.who==='生徒'?'#24508f':'#6e3f22';
+ const j=Math.sin(Math.min(1,t)*Math.PI)*-18;for(const[i,w]of[['a','生徒'],['b','先生']]){const c=document.getElementById(i);c.style.opacity=l.who===w?1:.45;c.style.transform=`translateY(${l.who===w?j:0}px)`}};
+window.count=S.length;
+</script></html>
