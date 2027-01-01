@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>英検2級 合格テキスト</title>
+<meta name="claude:search" content="英検2級の対策テキスト兼問題集。単語・熟語、文法、リーディング31問、英文要約、意見論述、リスニング、面接を1ページで学び、解答を選ぶと冒頭のマークシートが塗られ、解説つきで答え合わせができる。Eiken Grade 2 study guide, textbook and practice test in Japanese.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1014);--ink:light-dark(#26242a,#f6e9eb);--soft:light-dark(#6a5d62,#c9b0b5);--tint:light-dark(#fdecef,#2e181f);--rose:light-dark(#c42745,#ff8299);--line:light-dark(#efb9c3,#63323e);--band:light-dark(#c42745,#7d1a2f);--paper:light-dark(#fffafa,#26151a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:54px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+.en{font-family:"Source Serif 4",Georgia,serif;line-height:1.65}
+header,section{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+header>div,section>div{max-width:1180px;margin:auto}
+header{background:var(--band);color:#fff}
+header>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.15;font-weight:900;margin:0 0 16px}
+h2{font-size:clamp(27px,3.6vw,38px);line-height:1.25;font-weight:900;margin:0 0 12px;color:var(--rose)}
+h3{font-size:20px;line-height:1.4;margin:36px 0 8px}p{margin:0 0 14px;max-width:44em}
+section:nth-of-type(even){background:var(--tint)}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rose);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:12px;min-height:44px;text-decoration:none;font-weight:700;font-size:15px}nav a:hover{color:var(--rose)}
+#sheet{background:#fffafa;color:#c42745;padding:18px;border-radius:4px;box-shadow:10px 10px 0 #0003}
+#sheet b{display:block;margin-bottom:8px;font-size:15px}
+#marks{display:grid;grid-auto-flow:column;grid-template-rows:repeat(11,auto);border:1.5px solid #c42745}
+#marks a{display:flex;align-items:center;justify-content:space-evenly;padding:3px 4px;text-decoration:none;font-size:14px;border-bottom:1px solid #efb9c3;border-right:1px solid #efb9c3}
+#marks a:hover{background:#fdecef}#marks span{width:1.7em;font-weight:700;text-align:right}
+#marks i{font:11px/18px sans-serif;width:15px;height:19px;border:1px solid #c42745;border-radius:50%;text-align:center}
+#marks i.on{background:#26242a;border-color:#26242a;color:#26242a}
+#marks a.ok span::before{content:"○"}#marks a.ng span::before{content:"×";color:#26242a}#marks a.ok span,#marks a.ng span{width:2.6em}
+#score{margin:10px 0 0;font-size:15px;font-weight:700}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:6px 16px;border:1.5px solid var(--rose);background:var(--bg);color:var(--rose);border-radius:4px;font-weight:700;cursor:pointer}
+button.main{background:var(--band);border-color:var(--band);color:#fff}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.time{display:flex;margin:18px 0 6px;gap:2px}.time div{background:var(--band);color:#fff;padding:10px 4px;text-align:center;font-size:14px;line-height:1.35;font-weight:700}.time div:nth-child(even){background:light-dark(#8d1830,#a53650)}.time small{display:block;font-size:13px;font-weight:400}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px 40px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft)}
+.pass{background:var(--paper);border:1px solid var(--line);padding:clamp(16px,3vw,32px);margin:16px 0;font-size:17px}
+.pass p{max-width:42em;text-indent:1.3em}.pass p.h{text-indent:0;font-weight:600}.pass h4{margin:0 0 12px;font-size:20px}
+.q{padding:18px 0;border-bottom:1px solid var(--line)}.q>p{margin-bottom:8px;font-size:17px;max-width:46em}.q>p b{color:var(--rose);margin-right:8px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:6px}
+.op label{display:flex;gap:10px;align-items:center;min-height:44px;padding:5px 10px;border-radius:4px;cursor:pointer;line-height:1.4}.op label:hover{background:light-dark(#0000000a,#ffffff12)}
+.op input{appearance:none;flex:none;width:20px;height:27px;border:1.5px solid var(--rose);border-radius:50%;margin:0}.op input:checked{background:var(--ink);border-color:var(--ink)}
+.done .ans{font-weight:700;box-shadow:inset 0 0 0 2px var(--rose)}.ex{display:none;margin:10px 0 0;padding:10px 14px;background:light-dark(#fbdde2,#46202b);font-size:15px;max-width:none}.done .ex{display:block}
+.v{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-bottom:1px solid var(--line);padding:7px 0;align-items:center}
+.v b{font-size:18px}.v .m{margin-left:10px}.v .c{display:block;color:var(--soft);font-size:15px}.v input{width:22px;height:22px;accent-color:var(--rose);justify-self:center}.v label{display:grid;height:44px;align-items:center}
+.hide .m{background:var(--line);color:transparent;cursor:pointer;border-radius:3px}.hide .m.s{background:none;color:inherit}
+.g{padding:14px 0;border-bottom:1px solid var(--line)}.g h3{margin:0 0 4px;font-size:18px}.g p{margin:0 0 4px}
+textarea{width:100%;min-height:190px;font:17px/1.65 "Source Serif 4",Georgia,serif;padding:14px;border:1.5px solid var(--rose);background:var(--bg);color:var(--ink);border-radius:4px}
+details{margin:12px 0}summary{cursor:pointer;font-weight:700;color:var(--rose);padding:9px 0}
+.pass.sm p{text-indent:0;margin-bottom:6px}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.panels svg{width:100%;border:2px solid #26242a;background:#fff;display:block}
+ol,ul{padding-left:1.4em;max-width:46em}li{margin-bottom:6px}
+footer{background:var(--band);color:#fff;padding:28px max(5vw,16px);font-size:14px}footer p{max-width:1180px;margin:0 auto 6px}
+@media(max-width:800px){header>div{grid-template-columns:minmax(0,1fr)}.panels{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#sheet{padding:10px}#marks a{padding:3px 0}#marks i{width:12px;font-size:10px}#marks span{width:1.4em;font-size:13px}#marks a.ok span,#marks a.ng span{width:2.3em}.time{display:block}.time div{width:auto!important;margin-bottom:2px;padding:7px 12px;text-align:left}.time small{display:inline;margin-left:8px}table{font-size:14px}}
+@media print{nav,button,.bar{display:none!important}body{font-size:11pt}.q,.v,.g{break-inside:avoid}header,section{padding:16px 0}}
+</style></head><body>
+<header><div><div><h1>英検2級<br>合格テキスト</h1>
+<p>単語から面接まで、全技能をこの1ページで学べます。リーディングの解答を選ぶと、マークシートが塗られます。</p>
+<p>一次試験はリーディング・ライティング85分、リスニング約25分。CSEスコアは3技能1950点満点で、合格基準は1520点です。</p></div>
+<div id="sheet"><b>リーディング解答用紙(番号を押すと問題へ)</b><div id="marks"></div><p id="score" aria-live="polite"></p></div></div></header>
+<nav aria-label="目次"><a href="#guide">試験と計画</a><a href="#vocab">単語・熟語</a><a href="#grammar">文法</a><a href="#r1">大問1</a><a href="#r2">大問2</a><a href="#r3">大問3</a><a href="#summary">要約</a><a href="#opinion">意見論述</a><a href="#listening">リスニング</a><a href="#interview">面接</a></nav>
+
+<section id="guide"><div><h2>得点の3分の1は、2問のライティングで決まる</h2>
+<p>各技能の満点は問題数に関係なく650点です。31問あるリーディングと2問しかないライティングが同じ重みなので、書く時間を必ず残しましょう。</p>
+<h3>85分の使い方(目安)</h3><div class="time" id="time"></div>
+<h3>一次試験の構成</h3><table><thead><tr><th>問題</th><th>数</th><th>内容</th></tr></thead><tbody>
+<tr><td>大問1</td><td>17</td><td>短文・会話文の空所に入る語句を選ぶ</td></tr><tr><td>大問2</td><td>6</td><td>説明文2本(A・B)の空所補充</td></tr><tr><td>大問3</td><td>8</td><td>Eメール3問、説明文5問の内容一致</td></tr><tr><td>大問4</td><td>1</td><td>英文要約(45〜55語が目安)</td></tr><tr><td>大問5</td><td>1</td><td>意見論述(80〜100語が目安)</td></tr><tr><td>リスニング第1部</td><td>15</td><td>会話を聞いて質問に答える。放送は1回</td></tr><tr><td>リスニング第2部</td><td>15</td><td>短い英文を聞いて質問に答える。放送は1回</td></tr></tbody></table>
+<p style="margin-top:14px">一次に合格すると、約7分の面接(二次試験)に進みます。満点650点、合格基準460点です。</p>
+<h3>8週間の進め方</h3><div class="cols"><ol id="plan"></ol><div><p><b>毎日の30分</b></p><ul><li>単語20個を、意味を隠して確認する(10分)</li><li>その週の単元を読み、問題を解く(15分)</li><li>解いた英文かリスニング原稿を1つ音読する(5分)</li></ul></div></div></div></section>
+
+<section id="vocab"><div><h2>単語は「組み合わせ」で覚える</h2><p>単語だけでなく、よく一緒に使う語までまとめて覚えると、大問1にも作文にも使えます。覚えたらチェックを入れてください。</p>
+<div class="bar"><select id="vsel" aria-label="分野"></select><button id="vhide" aria-pressed="false">意味を隠す</button><button id="vleft" aria-pressed="false">未習得だけ</button><span id="vcount"></span></div><div id="vlist" class="cols"></div></div></section>
+
+<section id="grammar"><div><h2>長文と作文を支える文法10項目</h2><p>現在の大問1は語彙・熟語が中心です。文法は、長文を正しく読み、作文で減点されないために使います。</p><div id="glist" class="cols"></div><h3>確認問題</h3><div id="g"></div></div></section>
+
+<section id="r1"><div><h2>大問1 空所の前後に必ず根拠がある</h2>
+<ol><li>選択肢を見る前に、空所に入りそうな意味を日本語で考える。</li><li>so、but、because などのつなぎ言葉に注目し、原因と結果、対比を確かめる。</li><li>1問40秒ほどで進む。知らない語ばかりなら印をつけて次へ。</li></ol><h3>練習問題(17問)</h3><div id="p1"></div></div></section>
+
+<section id="r2"><div><h2>大問2 空所は「段落の流れ」で選ぶ</h2>
+<p>空所のある文だけでは答えは決まりません。前の文との関係を「逆・追加・結果・言いかえ」のどれかに決めてから選びましょう。</p>
+<table><thead><tr><th>関係</th><th>よく出るつなぎ言葉</th></tr></thead><tbody><tr><td>逆・対比</td><td class="en">However / Even so / On the other hand / Instead</td></tr><tr><td>追加</td><td class="en">In addition / Moreover / Also / Similarly</td></tr><tr><td>結果</td><td class="en">As a result / Therefore / For this reason</td></tr><tr><td>例・言いかえ</td><td class="en">For example / In other words / In fact / In short</td></tr></tbody></table><div id="p2"></div></div></section>
+
+<section id="r3"><div><h2>大問3 設問は本文と同じ順に並ぶ</h2>
+<ol><li>先に設問だけを読み、探す情報を決める。</li><li>1段落読むごとに1問解く。最後の「正しいものはどれか」は全体から探す。</li><li>正解は本文の言いかえになっている。本文と同じ単語が並ぶ選択肢ほど慎重に見る。</li></ol><div id="p3"></div></div></section>
+
+<section id="summary"><div><h2>要約は「話題・利点・問題点」を3文で</h2>
+<p>よく出る型は3段落です。1段落を1文にまとめ、例や細かい説明を落とすと、ちょうど45〜55語になります。</p>
+<div class="cols"><div><h3>手順</h3><ol><li>各段落の要点に線を引く。理由は2つあることが多い。</li><li>具体例は上位の言葉にまとめる。<span class="en">dogs and cats → pets</span></li><li>本文の表現を言いかえる。<span class="en">do not need to wait → save time</span></li><li>自分の意見は書かない。語数を数える。</li></ol></div><div><h3>そのまま使える型</h3><div class="pass sm en"><p>Some people / cities / companies now ….</p><p>This allows people to … and helps them (to) ….</p><p>However, … may …, and … can ….</p></div></div></div><div id="ws"></div></div></section>
+
+<section id="opinion"><div><h2>意見論述は理由2つと、その説明で書く</h2>
+<p>採点の観点は内容・構成・語彙・文法の4つです。「便利だから」で終えず、便利になると何が起きるのかまで書くことが内容点につながります。TOPICの問いに答えていないと、全観点で0点になることがあります。</p>
+<div class="cols"><div><h3>6〜8文の設計図</h3><ol><li>意見<span class="en">: I think that … / I do not think that …</span></li><li>理由1<span class="en">: First, …</span></li><li>説明や例<span class="en">: For example, … / If …, they can …</span></li><li>理由2<span class="en">: Second, … / In addition, …</span></li><li>説明や例<span class="en">: This means that … / As a result, …</span></li><li>まとめ<span class="en">: Therefore, I think that …</span></li></ol></div><div><h3>減点されやすい書き方</h3><table><tbody class="en"><tr><td>× Because it is cheap.</td><td>○ This is because it is cheap.</td></tr><tr><td>× Almost people use it.</td><td>○ Most people use it.</td></tr><tr><td>× It is convenience.</td><td>○ It is convenient.</td></tr><tr><td>× We can enjoy to read.</td><td>○ We can enjoy reading.</td></tr><tr><td>× many informations</td><td>○ a lot of information</td></tr></tbody></table></div></div><div id="wo"></div></div></section>
+
+<section id="listening"><div><h2>リスニングは放送前の先読みで差がつく</h2>
+<ol><li>問題の合間に次の選択肢4つへ目を通し、主語と動詞から質問を予想する。</li><li>会話では but や actually の後に答えが来やすい。</li><li>迷っても次の放送が始まる前に決め、先読みに戻る。</li></ol>
+<p>再生には端末の読み上げ音声を使います。本番に近い練習として、各部6問を1回だけ聞いて解いてください。音が出ない場合は、解答後に原稿で確認できます。</p>
+<div class="bar"><label for="rate">速さ</label><select id="rate"><option value=".8">ゆっくり</option><option value="1" selected>ふつう</option></select><button id="stop">音声を止める</button><span id="smsg" role="status"></span></div><h3>第1部 会話の内容一致選択</h3><div id="l1"></div><h3>第2部 文の内容一致選択</h3><div id="l2"></div></div></section>
+
+<section id="interview"><div><h2>面接は「型」で答えれば怖くない</h2>
+<p>入室、問題カードの黙読(20秒)、音読、質問4つの順に進みます。聞き取れないときは <span class="en">Could you say that again, please?</span> と自然に聞き返しましょう。沈黙を続けないことが大切です。</p>
+<div class="pass en"><h4>Refilling Bottles</h4><p id="card">Plastic waste has become a serious problem around the world. Many products, such as shampoo and detergent, are sold in bottles that are thrown away after use. Now, some stores offer machines for refilling bottles, and by doing so they help customers reduce plastic waste. Such services are likely to become more common as more people think about the environment.</p></div>
+<div class="bar"><button id="read">音読の見本を聞く</button></div>
+<p class="en">Your story should begin with this sentence: <b>One day, Mr. and Mrs. Mori were talking at a supermarket.</b></p>
+<div class="panels" id="panels"></div><div id="iv"></div></div></section>
+<footer><p>問題文・解説はすべてこのテキストのために作ったオリジナルで、過去問の転載ではありません。日本英語検定協会の公認教材ではありません。</p><p>試験形式は2026年度の公開情報に基づきます。受験前に<a href="https://www.eiken.or.jp/eiken/exam/grade_2/">英検公式サイト</a>で最新情報と過去問を確認してください。時間配分と学習計画は目安です。</p><p><button id="reset">学習記録を消す</button></p></footer>
+<script src="data.js"></script><script src="app.js"></script></body></html>

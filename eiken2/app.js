@@ -1,0 +1,71 @@
+{
+const $=i=>document.getElementById(i),KEY='eiken2-v1',sy=speechSynthesisSafe();
+function speechSynthesisSafe(){try{return window.speechSynthesis}catch{return null}}
+let S={a:{},c:{},w:{},v:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const words=t=>(t.match(/[A-Za-z0-9$£%][A-Za-z0-9'’.,%-]*/g)||[]).length;
+const READ=['p1','p2a','p2b','p3a','p3b'];
+$('time').innerHTML=TIME.map(([n,m])=>`<div style="width:${m/85*100}%">${n}<small>${m}分</small></div>`).join('');
+$('plan').innerHTML=PLAN.map((p,i)=>`<li><b>第${i+1}週</b>　${p}</li>`).join('');
+$('glist').innerHTML=GRAMMAR.map(([t,r,e,j],i)=>`<div class="g"><h3>${i+1}. ${t}</h3><p>${r}</p><p class="en">${e}</p><p style="color:var(--soft);font-size:15px">${j}</p></div>`).join('');
+// 設問
+const qHTML=(sec,q)=>{const n=q.length===5&&/^L/.test(q[0]);return `<div class="q" id="q-${q[0]}"><p class="en"><b>${typeof q[0]==='number'?`(${q[0]})`:q[0].replace(/^g/,'')}</b>${n?'':q[1]}</p>${n?`<button data-play="${q[0]}">音声を聞く</button>`:''}<div class="op en" role="radiogroup" aria-label="問題 ${q[0]}">${q[2].map((o,i)=>`<label class="${i+1===q[3]?'ans':''}"><input type="radio" name="n-${q[0]}" id="a-${q[0]}-${i+1}" value="${i+1}"><span>${i+1}　${o}</span></label>`).join('')}</div><div class="ex"><b>正解 ${q[3]}</b>　${q[4]}${n?`<div class="en" style="margin-top:8px">${q[1].split('|').map(l=>l.replace(/^(\w):/,(m,c)=>c==='Q'?'<b>Question:</b>':`<b>${c}:</b>`)).join('<br>')}</div>`:''}</div></div>`};
+const block=(sec,qs)=>`<div id="b-${sec}">${qs.map(q=>qHTML(sec,q)).join('')}<div class="bar"><button class="main" data-check="${sec}">答え合わせ</button><button data-redo="${sec}">解き直す</button><b data-res="${sec}" role="status"></b></div></div>`;
+const passage=k=>`<article class="pass en"><h4>${TEXT[k][0]}</h4>${TEXT[k][1].split('\n').map(p=>p[0]==='#'?`<p class="h">${p.slice(1)}</p>`:`<p>${p.replace(/\( (\d+) \)/g,'<b>( $1 )</b>')}</p>`).join('')}</article>`;
+$('g').innerHTML=block('g',Q.g);$('p1').innerHTML=block('p1',Q.p1);
+for(const p of['p2','p3'])$(p).innerHTML=['a','b'].map(x=>passage(p+x)+block(p+x,Q[p+x])).join('');
+for(const k of['l1','l2'])$(k).innerHTML=block(k,L[k]);
+const ALL={...Q,...L},RQ=READ.flatMap(k=>Q[k].map(q=>[k,q]));
+$('marks').innerHTML=RQ.map(([,q])=>`<a href="#q-${q[0]}" id="m-${q[0]}"><span>${q[0]}</span>${[1,2,3,4].map(i=>`<i>${i}</i>`).join('')}</a>`).join('');
+const draw=()=>{
+  for(const[k,qs]of Object.entries(ALL)){let ok=0;for(const q of qs){const a=S.a[q[0]];for(let i=1;i<5;i++)$(`a-${q[0]}-${i}`).checked=a===i;if(a===q[3])ok++}
+    $('b-'+k).classList.toggle('done',!!S.c[k]);document.querySelector(`[data-res="${k}"]`).textContent=S.c[k]?`${qs.length}問中 ${ok}問正解`:''}
+  let n=0,ok=0,ch=0;for(const[k,q]of RQ){const a=S.a[q[0]],e=$('m-'+q[0]),r=a===q[3];if(a)n++;if(S.c[k]){ch++;if(r)ok++}
+    e.className=S.c[k]?(r?'ok':'ng'):'';e.querySelectorAll('i').forEach((x,i)=>x.className=a===i+1?'on':'');e.setAttribute('aria-label',`問題${q[0]} ${a?a+'を選択':'未解答'}`)}
+  $('score').textContent=ch?`採点済み ${ch}問中 ${ok}問正解`:`31問中 ${n}問 解答済み`;
+};
+// 単語
+const V=Object.entries(VOCAB).flatMap(([t,s])=>s.split('\n').map(l=>[t,...l.split('|')]));
+$('vsel').innerHTML=`<option value="">すべて(${V.length})</option>`+Object.keys(VOCAB).map(t=>`<option value="${t}">${t}(${V.filter(v=>v[0]===t).length})</option>`).join('');
+const vocab=()=>{const t=$('vsel').value,left=$('vleft').getAttribute('aria-pressed')==='true';
+  $('vlist').innerHTML=V.map((v,i)=>[v,i]).filter(([v])=>(!t||v[0]===t)&&!(left&&S.v[v[1]])).map(([v,i])=>`<div class="v"><div><b class="en">${v[1]}</b><span class="m">${v[2]}</span><span class="c en">${v[3]}</span></div><label><input type="checkbox" id="v-${i}" aria-label="${v[1]}を覚えた" ${S.v[v[1]]?'checked':''}></label></div>`).join('')||'<p>この分野はすべて覚えました。</p>';vc()};
+const vc=()=>$('vcount').textContent=`覚えた語 ${V.filter(v=>S.v[v[1]]).length} / ${V.length}`;
+$('vsel').onchange=vocab;
+const press=b=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+$('vhide').onclick=e=>{press(e.target);$('vlist').classList.toggle('hide')};$('vleft').onclick=e=>{press(e.target);vocab()};
+$('vlist').onclick=e=>e.target.classList.contains('m')&&e.target.classList.toggle('s');
+$('vlist').onchange=e=>{const w=V[+e.target.id.slice(2)][1];if(e.target.checked)S.v[w]=1;else delete S.v[w];save();vc()};
+// 作文
+const write=([id,h,t,lo,hi,m,p],sum)=>`<h3>${h}</h3><div class="pass en ${sum?'':'sm'}">${t.split('\n').map(x=>`<p>${x}</p>`).join('')}</div><label for="${id}">あなたの解答(${lo}〜${hi}語)</label><textarea id="${id}" lang="en" spellcheck="false"></textarea><p id="${id}-n" role="status"></p><details><summary>解答例とポイントを見る</summary><div class="pass sm en"><p>${m}</p></div><p>${words(m)}語。${p}</p></details>`;
+$('ws').innerHTML=WS.map(w=>write(w,1)).join('');$('wo').innerHTML=WO.map(w=>write(w,0)).join('');
+const count=([id,,,lo,hi])=>{const n=words($(id).value);$(id+'-n').textContent=!n?'0語':n<lo?`${n}語。あと${lo-n}語`:n>hi?`${n}語。${n-hi}語多い`:`${n}語。語数は範囲内です`};
+for(const w of[...WS,...WO])$(w[0]).oninput=e=>{S.w[w[0]]=e.target.value;save();count(w)};
+// 面接
+const man=(x,y,c='#5b6b8c')=>`<g transform="translate(${x} ${y})"><path d="M-22 92V42q0-16 22-16t22 16v50z" fill="${c}"/><circle r="19" cy="6" fill="#f7d3bd"/><path d="M-20 4q0-20 20-20t20 20q-8-10-20-10t-20 10z" fill="#3a2f2d"/><path d="M-6 7v2M7 7v2M-5 15q5 4 10 0" stroke="#26242a" stroke-width="2" fill="none"/></g>`;
+const woman=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-21 34Q-27-17 0-17t21 51z" fill="#6b3f2c"/><path d="M-24 92l6-50q2-14 18-14t18 14l6 50z" fill="#c42745"/><circle r="17" cy="7" fill="#f7d3bd"/><path d="M-17 4q6-14 17-14t17 14q-10-6-17-6t-17 6z" fill="#6b3f2c"/><path d="M-6 8v2M6 8v2M-5 15q5 4 10 0" stroke="#26242a" stroke-width="2" fill="none"/></g>`;
+const mach=x=>`<g transform="translate(${x} 78)"><rect width="76" height="122" fill="#e9eef3" stroke="#26242a" stroke-width="2"/><rect x="8" y="8" width="60" height="22" fill="#c42745"/><text x="38" y="24" fill="#fff" font-size="13" text-anchor="middle" font-family="sans-serif">REFILL</text><rect x="14" y="48" width="48" height="52" fill="#fff" stroke="#26242a"/><path d="M34 48h8v10h-8z" fill="#26242a"/></g>`;
+const bottle=(x,y)=>`<path transform="translate(${x} ${y})" d="M4 0h8v6l4 4v24h-16v-24l4-4z" fill="#8fd0e0" stroke="#26242a" stroke-width="1.5"/>`;
+const svg=(l,s)=>`<svg viewBox="0 0 300 210" role="img" aria-label="${l}"><path d="M0 200h300v10H0z" fill="#d9ccd0"/>${s}</svg>`,cap=t=>`<text x="10" y="22" font-size="16" font-weight="700" font-family="sans-serif" fill="#26242a">${t}</text>`;
+$('panels').innerHTML=svg('1コマ目。スーパーの詰め替え機の前で、夫が妻に Let’s bring our own bottles. と言っている',mach(212)+man(60,108)+woman(140,108)+`<path d="M12 10h210v48H84l-14 18-4-18H12z" fill="#fff" stroke="#26242a" stroke-width="2"/><text x="117" y="40" font-size="15" text-anchor="middle" font-family="serif" fill="#26242a">Let’s bring our own bottles.</text>`)
++svg('2コマ目。翌日スーパーで、妻がボトルにシャンプーを詰め、夫はかばんを持っている',cap('The next day at the supermarket')+mach(206)+bottle(236,140)+woman(162,108)+'<path d="M178 158L238 158" stroke="#f7d3bd" stroke-width="9" stroke-linecap="round"/>'+man(66,108)+'<path d="M84 150l14 16" stroke="#5b6b8c" stroke-width="10"/><path d="M86 168h32l4 30H82z" fill="#e8b7c1" stroke="#26242a" stroke-width="1.5"/><path d="M92 168q10-16 20 0" fill="none" stroke="#26242a" stroke-width="2"/>')
++svg('3コマ目。1週間後、家で夫がボトルを棚に置き、妻はごみが減ったことを喜んでいる',cap('A week later at home')+'<path d="M8 100h84v6H8z" fill="#a8745a"/>'+bottle(18,66)+bottle(58,66)+man(118,108)+'<path d="M102 148L74 92" stroke="#5b6b8c" stroke-width="10" stroke-linecap="round"/>'+woman(190,112)+'<ellipse cx="247" cy="74" rx="46" ry="34" fill="#fff" stroke="#26242a" stroke-width="2"/><circle cx="216" cy="108" r="5" fill="#fff" stroke="#26242a" stroke-width="2"/><path d="M216 62h22l-3 32h-16z" fill="#b9c3cc" stroke="#26242a" stroke-width="1.5"/><path d="M244 78h16m-6-6l6 6-6 6" fill="none" stroke="#26242a" stroke-width="2"/><path d="M267 76h14l-2 18h-10z" fill="#b9c3cc" stroke="#26242a" stroke-width="1.5"/>');
+$('iv').innerHTML=IV.map(([h,q,a,p])=>`<h3>${h}</h3><p class="en">${q}</p><details><summary>解答例を見る</summary><div class="pass sm en"><p>${a}</p></div><p>${p}</p></details>`).join('');
+// 音声
+const clean=t=>t.replace(/’/g,"'");
+let run=0;
+const stop=()=>{run++;sy?.cancel()};
+const speak=lines=>{stop();const my=run;$('smsg').textContent='';if(!sy){$('smsg').textContent='この端末では読み上げを使えません。答え合わせ後に原稿を確認してください。';return}
+  const en=sy.getVoices().filter(v=>/^en/i.test(v.lang)),f=en.find(v=>/female|samantha|zira|jenny|aria|karen/i.test(v.name))||en[0],m=en.find(v=>v!==f&&/\bmale|daniel|david|guy|alex|fred/i.test(v.name))||en.find(v=>v!==f)||en[0];
+  let i=0;const next=()=>{if(my!==run||i>=lines.length)return;const[w,t]=lines[i++],u=new SpeechSynthesisUtterance(clean(t));u.lang='en-US';const v=w==='M'?m:f;if(v)u.voice=v;u.pitch=w==='M'?.8:1.15;u.rate=+$('rate').value;u.onend=()=>setTimeout(next,w==='Q'?0:350);u.onerror=e=>{if(my===run&&!/cancel|interrupt/.test(e.error))$('smsg').textContent='音声を再生できませんでした。答え合わせ後に原稿を確認してください。'};sy.speak(u)};next()};
+$('stop').onclick=stop;$('read').onclick=()=>speak([['W',$('card').textContent]]);
+document.addEventListener('click',e=>{const d=e.target.dataset||{};
+  if(d.play){const q=[...L.l1,...L.l2].find(x=>x[0]===d.play);speak(q[1].split('|').map(l=>[l[0],l[0]==='Q'?'Question. '+l.slice(3):l.slice(3)]))}
+  if(d.check){S.c[d.check]=1;save();draw()}
+  if(d.redo){delete S.c[d.redo];for(const q of ALL[d.redo])delete S.a[q[0]];save();draw()}});
+document.addEventListener('change',e=>{const m=/^n-(.+)$/.exec(e.target.name||'');if(m){S.a[m[1]]=+e.target.value;save();draw()}});
+let arm=0;$('reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='もう一度押すと、すべて消えます';setTimeout(()=>{arm=0;e.target.textContent='学習記録を消す'},4000);return}S={a:{},c:{},w:{},v:{}};save();boot()};
+const boot=()=>{for(const w of[...WS,...WO]){$(w[0]).value=S.w[w[0]]||'';count(w)}vocab();draw()};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch{}
+boot();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?.(d=>{if(d?.a){S={...S,...d};boot()}});
+}
