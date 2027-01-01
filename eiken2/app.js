@@ -68,5 +68,5 @@ const boot=()=>{for(const w of[...WS,...WO]){$(w[0]).value=S.w[w[0]]||'';count(w
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o}}catch{}
 boot();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?.(d=>{if(d?.a){S={...S,...d};boot()}});
-if(window.claude)$('tango').href='https://claude.ai/artifact/P7SFZNoDuCEcGtAL2huFnd';
+if(window.claude||self!==top)$('tango').href='https://claude.ai/artifact/P7SFZNoDuCEcGtAL2huFnd';
 }
