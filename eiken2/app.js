@@ -11,8 +11,10 @@ $('glist').innerHTML=GRAMMAR.map(([t,r,e,j],i)=>`<div class="g"><h3>${i+1}. ${t}
 // 設問
 const qHTML=(sec,q)=>{const n=q.length===5&&/^L/.test(q[0]);return `<div class="q" id="q-${q[0]}"><p class="en"><b>${typeof q[0]==='number'?`(${q[0]})`:q[0].replace(/^g/,'')}</b>${n?'':q[1]}</p>${n?`<button data-play="${q[0]}">音声を聞く</button>`:''}<div class="op en" role="radiogroup" aria-label="問題 ${q[0]}">${q[2].map((o,i)=>`<label class="${i+1===q[3]?'ans':''}"><input type="radio" name="n-${q[0]}" id="a-${q[0]}-${i+1}" value="${i+1}"><span>${i+1}　${o}</span></label>`).join('')}</div><div class="help"><button data-help="${q[0]}" aria-expanded="false">ヘルプ</button><div id="h-${q[0]}" class="ht" role="status"></div></div><div class="ex"><b>正解 ${q[3]}</b>　${q[4]}${n?`<div class="en" style="margin-top:8px">${q[1].split('|').map(l=>l.replace(/^(\w):/,(m,c)=>c==='Q'?'<b>Question:</b>':`<b>${c}:</b>`)).join('<br>')}</div>`:''}</div></div>`};
 const block=(sec,qs)=>`<div id="b-${sec}">${qs.map(q=>qHTML(sec,q)).join('')}<div class="bar"><button class="main" data-check="${sec}">答え合わせ</button><button data-redo="${sec}">解き直す</button><b data-res="${sec}" role="status"></b></div></div>`;
+const sents=t=>t.split(/(?<=[.?!])\s+/),colBtn='<button data-col aria-pressed="false">色分け: 文の役割を見る</button>';
+const paint=(t,c)=>sents(t).map((x,i)=>`<span class="s ${c[i]}" data-r="${ROLE[c[i]]}">${x}</span>`).join(' '),gist=g=>`<p class="gist" lang="ja"><b>この段落を一言で:</b> ${g}</p>`;
 const para=j=>`<div class="pj"><button data-para aria-expanded="false">この段落の訳</button><p lang="ja" hidden>${j}</p></div>`,allBtn='<button data-all aria-pressed="false">ヘルプ: 全部の訳を出す</button>';
-const passage=k=>{let i=0;return `<article class="pass en"><h4>${TEXT[k][0]}</h4>${allBtn}${TEXT[k][1].split('\n').map(p=>p[0]==='#'?`<p class="h">${p.slice(1)}</p>`:`<p>${p.replace(/\( (\d+) \)/g,'<b>( $1 )</b>')}</p>`+para(JP[k][i++])).join('')}</article>`};
+const passage=k=>{let i=0;return `<article class="pass en"><h4>${TEXT[k][0]}</h4><div class="pb">${allBtn}${colBtn}</div>${TEXT[k][1].split('\n').map(p=>p[0]==='#'?`<p class="h">${p.slice(1)}</p>`:(c=>`<p>${paint(p,c[0]).replace(/\( (\d+) \)/g,'<b>( $1 )</b>')}</p>`+gist(c[1])+para(JP[k][i++]))(COL[k][i])).join('')}</article>`};
 $('g').innerHTML=block('g',Q.g);$('p1').innerHTML=block('p1',Q.p1);
 for(const p of['p2','p3'])$(p).innerHTML=['a','b'].map(x=>passage(p+x)+block(p+x,Q[p+x])).join('');
 for(const k of['l1','l2'])$(k).innerHTML=block(k,L[k]);
@@ -37,7 +39,7 @@ $('vhide').onclick=e=>{press(e.target);$('vlist').classList.toggle('hide')};$('v
 $('vlist').onclick=e=>e.target.classList.contains('m')&&e.target.classList.toggle('s');
 $('vlist').onchange=e=>{const w=V[+e.target.id.slice(2)][1];if(e.target.checked)S.v[w]=1;else delete S.v[w];save();vc()};
 // 作文
-const write=([id,h,t,lo,hi,m,p],sum)=>`<h3>${h}</h3><div class="pass en ${sum?'':'sm'}">${allBtn}${t.split('\n').map((x,i)=>`<p>${x}</p>${para(JP[id][i])}`).join('')}</div><details class="as"><summary>ヘルプ: 1文ずつ書く(書けないときはここから)</summary><p>日本語を読み、自分の英語で1文書いてみます。書けなければヒント、それでも難しければ英文を見て写しましょう。写すのも練習です。</p>${STEP[id].map(([a,j,k],i)=>`<div class="st"><p><b>${i+1}. ${a}</b><br>${j}</p><button data-step="${id}-${i}">ヒントを見る</button><div id="st-${id}-${i}" role="status"></div></div>`).join('')}</details><label for="${id}">あなたの解答(${lo}〜${hi}語)</label><textarea id="${id}" lang="en" spellcheck="false"></textarea><p id="${id}-n" role="status"></p><details><summary>解答例とポイントを見る</summary><div class="pass sm en"><p>${m}</p></div><p>${words(m)}語。${p}</p></details>`;
+const write=([id,h,t,lo,hi,m,p],sum)=>`<h3>${h}</h3><div class="pass en ${sum?'':'sm'}"><div class="pb">${allBtn}${sum?colBtn:''}</div>${t.split('\n').map((x,i)=>`<p>${sum?paint(x,COL[id][i][0]):x}</p>${sum?gist(COL[id][i][1]):''}${para(JP[id][i])}`).join('')}</div><details class="as"><summary>ヘルプ: 1文ずつ書く(書けないときはここから)</summary><p>日本語を読み、自分の英語で1文書いてみます。書けなければヒント、それでも難しければ英文を見て写しましょう。写すのも練習です。</p>${STEP[id].map(([a,j,k],i)=>`<div class="st"><p><b>${i+1}. ${a}</b><br>${j}</p><button data-step="${id}-${i}">ヒントを見る</button><div id="st-${id}-${i}" role="status"></div></div>`).join('')}</details><label for="${id}">あなたの解答(${lo}〜${hi}語)</label><textarea id="${id}" lang="en" spellcheck="false"></textarea><p id="${id}-n" role="status"></p><details><summary>解答例とポイントを見る</summary><div class="pass sm en"><div class="pb">${colBtn}</div><p>${paint(m,COLM[id])}</p></div><p>${words(m)}語。${p}</p></details>`;
 $('ws').innerHTML=WS.map(w=>write(w,1)).join('');$('wo').innerHTML=WO.map(w=>write(w,0)).join('');
 const count=([id,,,lo,hi])=>{const n=words($(id).value);$(id+'-n').textContent=!n?'0語':n<lo?`${n}語。あと${lo-n}語`:n>hi?`${n}語。${n-hi}語多い`:`${n}語。語数は範囲内です`};
 for(const w of[...WS,...WO])$(w[0]).oninput=e=>{S.w[w[0]]=e.target.value;save();count(w)};
@@ -61,7 +63,7 @@ const speak=lines=>{stop();const my=run;$('smsg').textContent='';if(!sy){$('smsg
 $('stop').onclick=stop;$('read').onclick=()=>speak([['W',$('card').textContent]]);
 // ヘルプ
 $('cardj').innerHTML=para(JCARD).replace('この段落の訳','ヘルプ: カードの訳');
-const sents=t=>t.split(/(?<=[.?!])\s+/),findQ=id=>Object.values(ALL).flat().find(q=>String(q[0])===id),MODEL=Object.fromEntries([...WS,...WO].map(w=>[w[0],w[5]]));
+const findQ=id=>Object.values(ALL).flat().find(q=>String(q[0])===id),MODEL=Object.fromEntries([...WS,...WO].map(w=>[w[0],w[5]]));
 const tr=s=>s.split('|').map(l=>l.replace(/^Q:/,'質問:')).join('<br>');
 // 1回目=問題文の訳(リスニングは選択肢の訳)、2回目=残り、3回目=閉じる
 const help=(b,id)=>{const q=findQ(id),[t,o,k]=JQ[id],L0=/^L/.test(id),H=$('h-'+id),n=(+b.dataset.n||0)+1;
@@ -75,7 +77,8 @@ const step=(b,key)=>{const[id,i]=key.split('-'),s=STEP[id][i],en=sents(MODEL[id]
 document.addEventListener('click',e=>{const d=e.target.dataset||{},B=e.target;
   if('help'in d)help(B,d.help);
   if('para'in d)showP(B,B.nextElementSibling.hidden);
-  if('all'in d){const on=B.getAttribute('aria-pressed')!=='true';B.setAttribute('aria-pressed',on);B.textContent=on?'全部の訳を隠す':'ヘルプ: 全部の訳を出す';B.parentElement.querySelectorAll('[data-para]').forEach(x=>showP(x,on))}
+  if('all'in d){const on=B.getAttribute('aria-pressed')!=='true';B.setAttribute('aria-pressed',on);B.textContent=on?'全部の訳を隠す':'ヘルプ: 全部の訳を出す';B.closest('.pass').querySelectorAll('[data-para]').forEach(x=>showP(x,on))}
+  if('col'in d){const on=B.closest('.pass').classList.toggle('col');B.setAttribute('aria-pressed',on);B.textContent=on?'色分けを消す':'色分け: 文の役割を見る'}
   if('step'in d)step(B,d.step);
   if(d.play){const q=[...L.l1,...L.l2].find(x=>x[0]===d.play);speak(q[1].split('|').map(l=>[l[0],l[0]==='Q'?'Question. '+l.slice(3):l.slice(3)]))}
   if(d.check){S.c[d.check]=1;save();draw()}
