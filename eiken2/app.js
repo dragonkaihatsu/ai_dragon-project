@@ -21,11 +21,34 @@ for(const p of['p2','p3'])$(p).innerHTML=['a','b'].map(x=>passage(p+x)+block(p+x
 for(const k of['l1','l2'])$(k).innerHTML=block(k,L[k]);
 const ALL={...Q,...L},RQ=READ.flatMap(k=>Q[k].map(q=>[k,q]));
 $('marks').innerHTML=RQ.map(([,q])=>`<a href="#q-${q[0]}" id="m-${q[0]}"><span>${q[0]}</span>${[1,2,3,4].map(i=>`<i>${i}</i>`).join('')}</a>`).join('');
+// 見直し
+const NAME={g:'文法',p1:'大問1',p2a:'大問2A',p2b:'大問2B',p3a:'大問3A(メール)',p3b:'大問3B',l1:'リスニング第1部',l2:'リスニング第2部'};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),flat=s=>s.replace(/<br>/g,' / ').replace(/(&emsp;)+/g,'   ');
+const missList=()=>Object.entries(ALL).filter(([k])=>S.c[k]).flatMap(([k,qs])=>qs.filter(q=>S.a[q[0]]!==q[3]).map(q=>[k,q]));
+const stem=q=>/^L/.test(q[0])?'質問: '+q[1].split('|').pop().slice(3):q[1]?q[1]:`本文の空所( ${q[0]} )`;
+// 作文の簡単な自動チェック。確実に言えることだけを出す
+const checks=(t,lo,hi)=>{const o=[],n=words(t),ss=t.trim().split(/(?<=[.?!])\s+|\n+/).filter(Boolean);
+  if(n<lo)o.push(`${n}語です。あと${lo-n}語足しましょう。`);if(n>hi)o.push(`${n}語です。${n-hi}語減らしましょう。`);
+  if(ss.some(x=>/^[a-z]/.test(x)))o.push('文の始めが小文字の所があります。大文字にします。');
+  if(ss.some(x=>!/[.?!]["”’']?$/.test(x)))o.push('ピリオドがない文があります。');
+  const long=ss.find(x=>words(x)>25);if(long)o.push(`長い文があります。2つに切れませんか: 「${long.split(/\s+/).slice(0,6).join(' ')} …」`);
+  const m=t.match(/\b(can|cannot|will|should|may|must)\s+(\w+ing|lost|went|made|got|was|were|is|are)\b/i);if(m&&!/\b(bring|sing)$/i.test(m[2]))o.push(`「${m[0]}」: ${m[1]} の後の動詞は元の形にします。`);
+  const s=t.match(/\b(many|some|most) (student|parent|child|person|restaurant|robot|book)\b/i);if(s)o.push(`「${s[0]}」: ${s[1]} の後は2人・2つ以上の形にします(students など)。`);
+  return o};
+const wrote=()=>[...WS,...WO].filter(w=>(S.w[w[0]]||'').trim());
+let more=false;
+const review=()=>{const m=missList(),wait=Object.entries(ALL).filter(([k,qs])=>!S.c[k]&&qs.some(q=>S.a[q[0]])),w=wrote();
+  $('rsum').innerHTML=(m.length?`<p><b>直すところ: ${m.length}問</b></p>`:Object.keys(S.c).length?'<p><b>答え合わせした問題は全部正解です。</b></p>':'<p>まだ答え合わせをした問題がありません。問題を解いて「答え合わせ」を押すと、ここに出ます。</p>')
+    +wait.map(([k,qs])=>`<p>${NAME[k]}は ${qs.filter(q=>S.a[q[0]]).length}問 解答済みで、答え合わせがまだです。 <button data-check="${k}">答え合わせする</button></p>`).join('');
+  $('rlist').innerHTML=m.slice(0,more?m.length:3).map(([k,q])=>{const a=S.a[q[0]];return `<div class="rv"><p><b>${NAME[k]} ${q[0]}</b></p><p class="en">${stem(q)}</p><p>あなた: ${a?`<span class="en me">${q[2][a-1]}</span>(${JQ[q[0]][1][a-1]})`:'未解答'}</p><p>正解: <b class="en">${q[2][q[3]-1]}</b>(${JQ[q[0]][1][q[3]-1]})</p><p>${q[4]}</p><a class="go" href="#q-${q[0]}">問題を見る</a></div>`}).join('')+(m.length>3?`<div class="bar"><button data-more>${more?'3問だけにする':`残り${m.length-3}問も見る`}</button></div>`:'');
+  $('rw').innerHTML=w.length?w.map(([id,h,,lo,hi,md])=>{const c=checks(S.w[id],lo,hi);return `<div class="rv"><p><b>${h}</b>(${words(S.w[id])}語)</p><p class="en own">${esc(S.w[id].trim())}</p><p><b>自動チェック</b></p>${c.length?`<ul class="chk">${c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>形の面で気になる所は見つかりませんでした。意味や自然さは、下のボタンで添削を頼んでください。</p>'}<details><summary>解答例と比べる</summary><p class="en">${md}</p></details></div>`}).join(''):'<p>まだ作文がありません。「要約」か「意見論述」の解答欄に書くと、ここに出ます。</p>'};
+const report=()=>{const m=missList(),w=wrote();return['英検2級テキストの解答です。直すところを、やさしい日本語で1つずつ教えてください。','',`【間違えた問題】${m.length}問`,...m.map(([k,q])=>{const a=S.a[q[0]];return `・${NAME[k]} ${q[0]}: ${flat(stem(q))}\n  私の答え: ${a?q[2][a-1]:'未解答'} / 正解: ${q[2][q[3]-1]}`}),'',...w.flatMap(([id,h,t])=>[`【${h}】`,...(t.startsWith('TOPIC')?[t.split('\n')[0]]:[]),S.w[id].trim(),''])].join('\n').trim()};
 const draw=()=>{
   for(const[k,qs]of Object.entries(ALL)){let ok=0;for(const q of qs){const a=S.a[q[0]];for(let i=1;i<5;i++)$(`a-${q[0]}-${i}`).checked=a===i;if(a===q[3])ok++}
     $('b-'+k).classList.toggle('done',!!S.c[k]);document.querySelector(`[data-res="${k}"]`).textContent=S.c[k]?`${qs.length}問中 ${ok}問正解`:''}
   let n=0,ok=0,ch=0;for(const[k,q]of RQ){const a=S.a[q[0]],e=$('m-'+q[0]),r=a===q[3];if(a)n++;if(S.c[k]){ch++;if(r)ok++}
     e.className=S.c[k]?(r?'ok':'ng'):'';e.querySelectorAll('i').forEach((x,i)=>x.className=a===i+1?'on':'');e.setAttribute('aria-label',`問題${q[0]} ${a?a+'を選択':'未解答'}`)}
+  review();
   $('score').textContent=ch?`採点済み ${ch}問中 ${ok}問正解`:`31問中 ${n}問 解答済み`;
 };
 // 単語
@@ -43,7 +66,7 @@ $('vlist').onchange=e=>{const w=V[+e.target.id.slice(2)][1];if(e.target.checked)
 const write=([id,h,t,lo,hi,m,p],sum)=>`<h3>${h}</h3><div class="pass en ${sum?'':'sm'}"><div class="pb">${sum?oneBtn(id):''}${allBtn}${sum?colBtn:''}</div>${t.split('\n').map((x,i)=>`<p>${sum?paint(x,COL[id][i][0]):x}</p>${sum?gist(COL[id][i][1]):''}${para(JP[id][i])}`).join('')}</div><details class="as"><summary>ヘルプ: 1文ずつ書く(書けないときはここから)</summary><p>日本語を読み、自分の英語で1文書いてみます。書けなければヒント、それでも難しければ英文を見て写しましょう。写すのも練習です。</p>${STEP[id].map(([a,j,k],i)=>`<div class="st"><p><b>${i+1}. ${a}</b><br>${j}</p><button data-step="${id}-${i}">ヒントを見る</button><div id="st-${id}-${i}" role="status"></div></div>`).join('')}</details><label for="${id}">あなたの解答(${lo}〜${hi}語)</label><textarea id="${id}" lang="en" spellcheck="false"></textarea><p id="${id}-n" role="status"></p><details><summary>解答例とポイントを見る</summary><div class="pass sm en"><div class="pb">${oneBtn('m_'+id)}${colBtn}</div><p>${paint(m,COLM[id])}</p></div><p>${words(m)}語。${p}</p></details>`;
 $('ws').innerHTML=WS.map(w=>write(w,1)).join('');$('wo').innerHTML=WO.map(w=>write(w,0)).join('');
 const count=([id,,,lo,hi])=>{const n=words($(id).value);$(id+'-n').textContent=!n?'0語':n<lo?`${n}語。あと${lo-n}語`:n>hi?`${n}語。${n-hi}語多い`:`${n}語。語数は範囲内です`};
-for(const w of[...WS,...WO])$(w[0]).oninput=e=>{S.w[w[0]]=e.target.value;save();count(w)};
+for(const w of[...WS,...WO])$(w[0]).oninput=e=>{S.w[w[0]]=e.target.value;save();count(w);review()};
 // 面接
 const man=(x,y,c='#5b6b8c')=>`<g transform="translate(${x} ${y})"><path d="M-22 92V42q0-16 22-16t22 16v50z" fill="${c}"/><circle r="19" cy="6" fill="#f7d3bd"/><path d="M-20 4q0-20 20-20t20 20q-8-10-20-10t-20 10z" fill="#3a2f2d"/><path d="M-6 7v2M7 7v2M-5 15q5 4 10 0" stroke="#26242a" stroke-width="2" fill="none"/></g>`;
 const woman=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-21 34Q-27-17 0-17t21 51z" fill="#6b3f2c"/><path d="M-24 92l6-50q2-14 18-14t18 14l6 50z" fill="#c42745"/><circle r="17" cy="7" fill="#f7d3bd"/><path d="M-17 4q6-14 17-14t17 14q-10-6-17-6t-17 6z" fill="#6b3f2c"/><path d="M-6 8v2M6 8v2M-5 15q5 4 10 0" stroke="#26242a" stroke-width="2" fill="none"/></g>`;
@@ -98,6 +121,10 @@ document.addEventListener('click',e=>{const d=e.target.dataset||{},B=e.target;
   if('help'in d)help(B,d.help);
   if('para'in d)showP(B,B.nextElementSibling.hidden);
   if('all'in d){const on=B.getAttribute('aria-pressed')!=='true';B.setAttribute('aria-pressed',on);B.textContent=on?'全部の訳を隠す':'ヘルプ: 全部の訳を出す';B.closest('.pass').querySelectorAll('[data-para]').forEach(x=>showP(x,on))}
+  if('more'in d){more=!more;review()}
+  if(B.id==='rcopy'){if(!missList().length&&!wrote().length){$('rmsg').textContent='まだ送る内容がありません。問題の答え合わせか作文をしてから押してください。';return}
+    const t=report(),T=$('rtext'),fail=()=>{T.hidden=false;T.value=t;T.focus();T.select();$('rmsg').textContent='自動でコピーできませんでした。下の文を選んでコピーしてください。'};
+    try{navigator.clipboard.writeText(t).then(()=>{$('rmsg').textContent='コピーしました。チャットに貼ってください。'},fail)}catch{fail()}}
   if('one'in d)openOne(d.one);
   if('col'in d){const on=B.closest('.pass').classList.toggle('col');B.setAttribute('aria-pressed',on);B.textContent=on?'色分けを消す':'色分け: 文の役割を見る'}
   if('step'in d)step(B,d.step);

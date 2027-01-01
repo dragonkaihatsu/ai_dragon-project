@@ -58,6 +58,7 @@ details{margin:12px 0}summary{cursor:pointer;font-weight:700;color:var(--rose);p
 .k0{--k:light-dark(#ffd0d8,#86263c)}.k1{--k:light-dark(#cbe0ff,#1f4a88)}.k2{--k:light-dark(#ffe28f,#6b5200)}mark{background:var(--k);color:inherit;border-radius:3px;padding:2px 3px}
 .onx{display:grid;gap:8px}.onx>*{min-height:64px;border-radius:8px;padding:8px 14px;text-align:left;border:2px solid transparent;font-size:18px;line-height:1.45;color:var(--ink);background:var(--k)}.onx span{display:block;font-size:14px;font-weight:700}.onx b{font-size:19px}.onx button{background:transparent;border:2px dashed var(--ink);font-weight:400}.onx .wait{border:2px solid var(--line);color:var(--soft)}
 #ona{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}#ona button{min-height:54px}#ona button:disabled{opacity:.4}
+.rv{border-bottom:1px solid var(--line);padding:14px 0}.rv p{margin:0 0 6px}.rv .me{text-decoration:line-through;color:var(--soft)}.rv .go{display:inline-block;padding:10px 0;font-weight:700;color:var(--rose)}.chk{padding-left:1.3em;margin:6px 0 12px}.own{white-space:pre-wrap;overflow-wrap:anywhere}
 .key li{margin-bottom:8px}
 .as{border:2px solid var(--rose);padding:4px 18px;background:var(--paper);border-radius:4px}.st{padding:12px 0;border-top:1px solid var(--line)}.st p{margin-bottom:8px}.st div p{margin:10px 0 0}
 .pass.sm p{text-indent:0;margin-bottom:6px}
@@ -72,7 +73,7 @@ footer{background:var(--band);color:#fff;padding:28px max(5vw,16px);font-size:14
 <p>単語から面接まで、全技能をこの1ページで学べます。リーディングの解答を選ぶと、マークシートが塗られます。分からないときは「ヘルプ」で日本語訳が出ます。</p>
 <p>一次試験はリーディング・ライティング85分、リスニング約25分。CSEスコアは3技能1950点満点で、合格基準は1520点です。</p></div>
 <div id="sheet"><b>リーディング解答用紙(番号を押すと問題へ)</b><div id="marks"></div><p id="score" aria-live="polite"></p></div></div></header>
-<nav aria-label="目次"><a href="#guide">試験と計画</a><a href="#vocab">単語・熟語</a><a href="#grammar">文法</a><a href="#r1">大問1</a><a href="#r2">大問2</a><a href="#r3">大問3</a><a href="#summary">要約</a><a href="#opinion">意見論述</a><a href="#listening">リスニング</a><a href="#interview">面接</a></nav>
+<nav aria-label="目次"><a href="#review">見直し</a><a href="#guide">試験と計画</a><a href="#vocab">単語・熟語</a><a href="#grammar">文法</a><a href="#r1">大問1</a><a href="#r2">大問2</a><a href="#r3">大問3</a><a href="#summary">要約</a><a href="#opinion">意見論述</a><a href="#listening">リスニング</a><a href="#interview">面接</a></nav>
 
 <section id="guide"><div><h2>得点の3分の1は、2問のライティングで決まる</h2>
 <p>各技能の満点は問題数に関係なく650点です。31問あるリーディングと2問しかないライティングが同じ重みなので、書く時間を必ず残しましょう。</p>
@@ -116,6 +117,7 @@ footer{background:var(--band);color:#fff;padding:28px max(5vw,16px);font-size:14
 <div id="cardj"></div><div class="bar"><button id="read">音読の見本を聞く</button></div>
 <p class="en">First sentence of your story: <b>One day, Mr. and Mrs. Mori were talking at a supermarket.</b></p>
 <div class="panels" id="panels"></div><div id="iv"></div></div></section>
+<section id="review"><div><h2>見直し: 直すところだけを見る</h2><p>答え合わせをした問題のうち、間違えたものだけが出ます。まず3問だけ見直しましょう。</p><div id="rsum"></div><div id="rlist"></div><h3>書いた作文</h3><div id="rw"></div><div class="bar"><button id="rcopy" class="main">Claudeに送る文をコピー</button><span id="rmsg" role="status"></span></div><p>コピーした文をClaudeのチャットに貼ると、間違えた理由の説明や作文の添削を頼めます。</p><textarea id="rtext" hidden readonly aria-label="Claudeに送る文"></textarea></div></section>
 <footer><p>問題文・解説はすべてこのテキストのために作ったオリジナルで、過去問の転載ではありません。日本英語検定協会の公認教材ではありません。</p><p>試験形式は2026年度の公開情報に基づきます。受験前に<a href="https://www.eiken.or.jp/eiken/exam/grade_2/">英検公式サイト</a>で最新情報と過去問を確認してください。時間配分と学習計画は目安です。</p><p><button id="reset">学習記録を消す</button></p></footer>
 <script src="tango/words.js"></script><script src="data.js"></script><dialog id="one" aria-label="1文ずつ読む"><div class="onh"><b id="onn"></b><button id="ons">聞く</button><button id="onc">閉じる</button></div><div class="onl"><i id="onp"></i></div><div id="onb" aria-live="polite"></div><div id="ona"></div></dialog>
 <script src="ja.js"></script><script src="svo.js"></script><script src="app.js"></script></body></html>
