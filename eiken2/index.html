@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>英検2級 合格テキスト</title>
-<meta name="claude:search" content="英検2級の対策テキスト兼問題集。単語・熟語、文法、リーディング31問、英文要約、意見論述、リスニング、面接を1ページで学び、解答を選ぶと冒頭のマークシートが塗られ、解説つきで答え合わせができる。Eiken Grade 2 study guide, textbook and practice test in Japanese.">
+<meta name="claude:search" content="英検2級の対策テキスト兼問題集。ヘルプを押すと日本語訳が出て、作文は1文ずつ組み立てられる。単語・熟語、文法、リーディング31問、英文要約、意見論述、リスニング、面接を1ページで学び、解答を選ぶと冒頭のマークシートが塗られ、解説つきで答え合わせができる。Eiken Grade 2 study guide, textbook and practice test in Japanese.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
@@ -49,6 +49,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:t
 .g{padding:14px 0;border-bottom:1px solid var(--line)}.g h3{margin:0 0 4px;font-size:18px}.g p{margin:0 0 4px}
 textarea{width:100%;min-height:190px;font:17px/1.65 "Source Serif 4",Georgia,serif;padding:14px;border:1.5px solid var(--rose);background:var(--bg);color:var(--ink);border-radius:4px}
 details{margin:12px 0}summary{cursor:pointer;font-weight:700;color:var(--rose);padding:9px 0}
+.help{margin-top:8px}.ht p{margin:10px 0 0;max-width:none}.ht,.pj p,.st{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.75}.help button,.pj button,.st button{font-size:15px;padding:4px 14px}.pj{margin:-4px 0 16px}.pj button{border-color:var(--line)}.pass .pj p{text-indent:0;margin:8px 0 0}.pj p{margin:8px 0 0}.pass>[data-all]{margin-bottom:14px}
+.as{border:2px solid var(--rose);padding:4px 18px;background:var(--paper);border-radius:4px}.st{padding:12px 0;border-top:1px solid var(--line)}.st p{margin-bottom:8px}.st div p{margin:10px 0 0}
 .pass.sm p{text-indent:0;margin-bottom:6px}
 .panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.panels svg{width:100%;border:2px solid #26242a;background:#fff;display:block}
 ol,ul{padding-left:1.4em;max-width:46em}li{margin-bottom:6px}
@@ -58,7 +60,7 @@ footer{background:var(--band);color:#fff;padding:28px max(5vw,16px);font-size:14
 @media print{nav,button,.bar{display:none!important}body{font-size:11pt}.q,.v,.g{break-inside:avoid}header,section{padding:16px 0}}
 </style></head><body>
 <header><div><div><h1>英検2級<br>合格テキスト</h1>
-<p>単語から面接まで、全技能をこの1ページで学べます。リーディングの解答を選ぶと、マークシートが塗られます。</p>
+<p>単語から面接まで、全技能をこの1ページで学べます。リーディングの解答を選ぶと、マークシートが塗られます。分からないときは「ヘルプ」で日本語訳が出ます。</p>
 <p>一次試験はリーディング・ライティング85分、リスニング約25分。CSEスコアは3技能1950点満点で、合格基準は1520点です。</p></div>
 <div id="sheet"><b>リーディング解答用紙(番号を押すと問題へ)</b><div id="marks"></div><p id="score" aria-live="polite"></p></div></div></header>
 <nav aria-label="目次"><a href="#guide">試験と計画</a><a href="#vocab">単語・熟語</a><a href="#grammar">文法</a><a href="#r1">大問1</a><a href="#r2">大問2</a><a href="#r3">大問3</a><a href="#summary">要約</a><a href="#opinion">意見論述</a><a href="#listening">リスニング</a><a href="#interview">面接</a></nav>
@@ -92,7 +94,7 @@ footer{background:var(--band);color:#fff;padding:28px max(5vw,16px);font-size:14
 
 <section id="opinion"><div><h2>意見論述は理由2つと、その説明で書く</h2>
 <p>採点の観点は内容・構成・語彙・文法の4つです。「便利だから」で終えず、便利になると何が起きるのかまで書くことが内容点につながります。TOPICの問いに答えていないと、全観点で0点になることがあります。</p>
-<div class="cols"><div><h3>6〜8文の設計図</h3><ol><li>意見<span class="en">: I think that … / I do not think that …</span></li><li>理由1<span class="en">: First, …</span></li><li>説明や例<span class="en">: For example, … / If …, they can …</span></li><li>理由2<span class="en">: Second, … / In addition, …</span></li><li>説明や例<span class="en">: This means that … / As a result, …</span></li><li>まとめ<span class="en">: Therefore, I think that …</span></li></ol></div><div><h3>減点されやすい書き方</h3><table><tbody class="en"><tr><td>× Because it is cheap.</td><td>○ This is because it is cheap.</td></tr><tr><td>× Almost people use it.</td><td>○ Most people use it.</td></tr><tr><td>× It is convenience.</td><td>○ It is convenient.</td></tr><tr><td>× We can enjoy to read.</td><td>○ We can enjoy reading.</td></tr><tr><td>× many informations</td><td>○ a lot of information</td></tr></tbody></table></div></div><div id="wo"></div></div></section>
+<div class="cols"><div><h3>6〜8文の設計図</h3><ol><li>意見<span class="en">: I think that … / I do not think that …</span></li><li>理由1<span class="en">: First, …</span></li><li>説明や例<span class="en">: For example, … / If …, they can …</span></li><li>理由2<span class="en">: Second, … / In addition, …</span></li><li>説明や例<span class="en">: This means that … / As a result, …</span></li><li>まとめ<span class="en">: Therefore, I think that …</span></li></ol></div><div><h3>まずはこの6つの文で書ける</h3><p>難しい文はいりません。言いたいことを、次のどれかの形に言いかえてみましょう。</p><table><tbody><tr><td>〜する人がいる</td><td class="en">Some people use robots.</td></tr><tr><td>〜は…だ</td><td class="en">This is useful.</td></tr><tr><td>〜できる</td><td class="en">They can save money.</td></tr><tr><td>〜するのは…だ</td><td class="en">It is important to learn this.</td></tr><tr><td>もし〜なら、…</td><td class="en">If they learn this, they can help others.</td></tr><tr><td>〜なので、…</td><td class="en">It is cheap, so many people use it.</td></tr></tbody></table><h3>減点されやすい書き方</h3><table><tbody class="en"><tr><td>× Because it is cheap.</td><td>○ This is because it is cheap.</td></tr><tr><td>× Almost people use it.</td><td>○ Most people use it.</td></tr><tr><td>× It is convenience.</td><td>○ It is convenient.</td></tr><tr><td>× We can enjoy to read.</td><td>○ We can enjoy reading.</td></tr><tr><td>× many informations</td><td>○ a lot of information</td></tr></tbody></table></div></div><div id="wo"></div></div></section>
 
 <section id="listening"><div><h2>リスニングは放送前の先読みで差がつく</h2>
 <ol><li>問題の合間に次の選択肢4つへ目を通し、主語と動詞から質問を予想する。</li><li>会話では but や actually の後に答えが来やすい。</li><li>迷っても次の放送が始まる前に決め、先読みに戻る。</li></ol>
@@ -102,8 +104,8 @@ footer{background:var(--band);color:#fff;padding:28px max(5vw,16px);font-size:14
 <section id="interview"><div><h2>面接は「型」で答えれば怖くない</h2>
 <p>入室、問題カードの黙読(20秒)、音読、質問4つの順に進みます。聞き取れないときは <span class="en">Could you say that again, please?</span> と自然に聞き返しましょう。沈黙を続けないことが大切です。</p>
 <div class="pass en"><h4>Refilling Bottles</h4><p id="card">Plastic waste has become a serious problem around the world. Many products, such as shampoo and detergent, are sold in bottles that are thrown away after use. Now, some stores offer machines for refilling bottles, and by doing so they help customers reduce plastic waste. Such services are likely to become more common as more people think about the environment.</p></div>
-<div class="bar"><button id="read">音読の見本を聞く</button></div>
+<div id="cardj"></div><div class="bar"><button id="read">音読の見本を聞く</button></div>
 <p class="en">First sentence of your story: <b>One day, Mr. and Mrs. Mori were talking at a supermarket.</b></p>
 <div class="panels" id="panels"></div><div id="iv"></div></div></section>
 <footer><p>問題文・解説はすべてこのテキストのために作ったオリジナルで、過去問の転載ではありません。日本英語検定協会の公認教材ではありません。</p><p>試験形式は2026年度の公開情報に基づきます。受験前に<a href="https://www.eiken.or.jp/eiken/exam/grade_2/">英検公式サイト</a>で最新情報と過去問を確認してください。時間配分と学習計画は目安です。</p><p><button id="reset">学習記録を消す</button></p></footer>
-<script src="tango/words.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
+<script src="tango/words.js"></script><script src="data.js"></script><script src="ja.js"></script><script src="app.js"></script></body></html>
